@@ -28,7 +28,9 @@ a{color:inherit}button{font:inherit;color:inherit}
 .star{clip-path:var(--star)}
 .lat{font-family:"Cormorant Garamond",serif;-webkit-text-stroke:0}
 .cap{font:500 12px/1.4 "Space Grotesk",sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--mute);-webkit-text-stroke:0}
-h1 .gold,h2 .gold{display:inline-block;padding:.05em .04em .4em;margin-bottom:-.4em}
+/* Karawouin swashes overhang their box: give gold (background-clipped) text room on every side, then cancel it in layout */
+.gold{padding:.12em .35em .4em;margin-inline:-.35em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+h1 .gold,h2 .gold{display:inline-block;margin-block:-.12em -.4em}
 .gold{background:var(--goldT);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:0;animation:sheen 7s ease-in-out infinite}
 #gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .vig{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 50%,#000c)}
@@ -71,14 +73,14 @@ header .btn{justify-self:end}
 .archbox .zel{position:absolute;inset:auto 6% 0 6%;height:9%;background:var(--zel);background-size:34px 34px;opacity:.55;-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent)}
 .anchor{position:absolute;pointer-events:none}
 .hfig{position:absolute;inset:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.hfig .in{position:absolute;inset:0;clip-path:url(#archclip);-webkit-mask:linear-gradient(#000 80%,transparent 99%);mask:linear-gradient(#000 80%,transparent 99%)}
+.hfig .in{position:absolute;inset:0;clip-path:url(#archclip);-webkit-mask:linear-gradient(#000 74%,transparent 98%);mask:linear-gradient(#000 74%,transparent 98%)}
 .hfig canvas{position:absolute;inset:0;width:100%;height:100%}
 .hfig .in::before{content:"";position:absolute;inset:0;background:radial-gradient(42% 30% at 50% 58%,#d9a54a66,transparent 70%);opacity:var(--gv,0)}
 .h-r{justify-self:end;max-width:560px}
 .salam{display:inline-flex;align-items:center;gap:12px;margin-bottom:22px;font-size:21px;color:var(--mute)}
 .salam b{font:400 24px "Noto Sans Tifinagh",sans-serif;color:var(--gold2);-webkit-text-stroke:0}
 .hero h1{font-size:clamp(54px,6.6vw,112px);line-height:1.15}
-.hero h1 .ln{display:block;overflow:hidden;padding-block:.08em .4em;margin-bottom:-.32em}
+.hero h1 .ln{display:block;overflow:hidden;padding:.08em .6em .4em;margin:0 -.6em -.32em}
 .hero h1 .ln>span{display:inline-block}
 .h-l{justify-self:start;align-self:end;max-width:400px;padding-bottom:6vh}
 .h-l p{margin:0 0 26px;font-size:21px;color:var(--mute)}
@@ -199,7 +201,7 @@ input:focus,textarea:focus{outline:0;box-shadow:inset 0 0 0 1px var(--gold),0 0 
 
 /* footer */
 footer{overflow:hidden;padding:60px max(4vw,16px) 30px;border-top:1px solid var(--line)}
-.bigname{font:400 clamp(70px,15vw,250px)/1.2 "Karawouin",serif;text-align:center;color:transparent;-webkit-text-stroke:1px #d9a54a66;white-space:nowrap;margin:0 0 20px}
+.bigname{font:400 clamp(40px,14vw,250px)/1.3 "Karawouin",serif;text-align:center;padding-inline:.3em;color:transparent;-webkit-text-stroke:1px #d9a54a66;white-space:nowrap;margin:0 0 20px}
 .fbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;color:var(--mute);font-size:17px}
 .fbar nav{display:flex;gap:18px}.fbar a{text-decoration:none}.fbar a:hover{color:var(--gold2)}
 
@@ -283,7 +285,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth [data-lenis-prevent]{
     </div>
     <div class="archbox">
       <svg class="arch" viewBox="0 0 400 600" aria-hidden="true">
-        <defs><clipPath id="archclip" clipPathUnits="objectBoundingBox"><path d="M.195 1V.5567A.365 .2433 0 1 1 .805 .5567V1Z"/></clipPath><radialGradient id="archg" cx="50%" cy="42%" r="58%"><stop offset="0" stop-color="#d9a54a" stop-opacity=".16"/><stop offset=".6" stop-color="#3b56d9" stop-opacity=".05"/><stop offset="1" stop-color="#08070d" stop-opacity="0"/></radialGradient></defs>
+        <defs><clipPath id="archclip" clipPathUnits="objectBoundingBox"><path d="M.1375 1V.55A.415 .2767 0 1 1 .8625 .55V1Z"/></clipPath><radialGradient id="archg" cx="50%" cy="42%" r="58%"><stop offset="0" stop-color="#d9a54a" stop-opacity=".16"/><stop offset=".6" stop-color="#3b56d9" stop-opacity=".05"/><stop offset="1" stop-color="#08070d" stop-opacity="0"/></radialGradient></defs>
         <path class="fill" d="M55 600V330A166 166 0 1 1 345 330V600Z"/>
         <rect class="soft draw" x="14" y="34" width="372" height="566"/>
         <path class="draw" d="M55 600V330A166 166 0 1 1 345 330V600"/>
@@ -776,8 +778,8 @@ const goldReveal = (el, box, fit) => {
   if (hint && !fine) hint.textContent = 'المس الصورة لرؤية النسخة الذهبية';
   goldReveal(pe, pe && pe.querySelector('.in'), (W, H, ar) => { const h = H*.94, w = h*ar; return [(W - w)/2, H - h, w, h]; });
   const hf = document.getElementById('hfig');
-  /* hero: the figure stands inside the horseshoe, head under the dome (inner dome top is at 31% of the arch box) */
-  goldReveal(hf, hf && hf.querySelector('.in'), (W, H, ar) => { let h = H*.66, w = h*ar; if (w > W*.6) { w = W*.6; h = w/ar; } return [(W - w)/2, H - h, w, h]; }); }
+  /* hero: a large bust inside the horseshoe; head just under the dome (outer dome top is at 27% of the arch box), legs run off the bottom */
+  goldReveal(hf, hf && hf.querySelector('.in'), (W, H, ar) => { const h = H*.92, w = h*ar; return [(W - w)/2, H*.285, w, h]; }); }
 /* start: play the intro right away, and re-measure scroll triggers whenever fonts, images or layout change */
 if (intro) intro.play(); else state.intro = 1;
 if (window.ScrollTrigger) {
