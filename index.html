@@ -168,12 +168,17 @@ header .btn{justify-self:end}
 
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(30px,6vw,100px);align-items:center}
-.portrait{position:relative;aspect-ratio:4/5;max-width:470px;width:100%;justify-self:center;border-radius:999px 999px 26px 26px;padding:12px;box-shadow:inset 0 0 0 1px var(--gold),0 0 0 10px #08070d,0 0 0 11px var(--line),0 60px 120px -40px #000}
-.portrait .in{position:absolute;inset:12px;border-radius:999px 999px 16px 16px;overflow:hidden;background:#120e18}
-.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;transition:scale 1.4s cubic-bezier(.2,.8,.2,1)}
-.portrait:hover img{scale:1.04}
-.portrait .in::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 62%,#08070dd9);pointer-events:none}
+.portrait{position:relative;aspect-ratio:4/5;max-width:470px;width:100%;justify-self:center;border-radius:999px 999px 26px 26px;padding:12px;box-shadow:inset 0 0 0 1px var(--gold),0 0 0 10px #08070d,0 0 0 11px var(--line),0 60px 120px -40px #000;-webkit-tap-highlight-color:transparent;outline:none}
+.portrait:focus-visible{box-shadow:inset 0 0 0 1px var(--gold),0 0 0 10px #08070d,0 0 0 12px var(--gold2)}
+.portrait .in{position:absolute;inset:12px;border-radius:999px 999px 16px 16px;overflow:hidden;background:radial-gradient(70% 55% at 50% 40%,#2a2036,#120e18 70%)}
+.portrait .in::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 42%,#d9a54a59,transparent 70%);opacity:var(--gv,0)}
+.portrait .in > img,.portrait canvas{position:absolute;left:50%;bottom:0;height:94%;width:auto;translate:-50% 0;max-width:none}
+.portrait canvas{inset:0;left:0;width:100%;height:100%;translate:none}
+.portrait.gl .in > img{visibility:hidden}
+.portrait .in::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 70%,#08070dcc);pointer-events:none}
 .portrait .cap{position:absolute;bottom:24px;left:0;right:0;z-index:1;text-align:center;color:var(--gold2)}
+.portrait .hint{position:absolute;bottom:52px;left:0;right:0;z-index:1;text-align:center;font-size:12px;color:var(--mute);opacity:.75;transition:opacity .6s;pointer-events:none}
+.portrait.on .hint{opacity:0}
 .about p{color:var(--mute);font-size:21px}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
 .tools span{padding:8px 16px;border-radius:99px;font:500 14px "Space Grotesk",sans-serif;-webkit-text-stroke:0;background:var(--glass);box-shadow:inset 0 0 0 1px var(--line)}
@@ -350,9 +355,10 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth [data-lenis-prevent]{
 
   <section class="sec" id="about">
     <div class="wrap about">
-      <div class="portrait">
+      <div class="portrait" id="portrait" role="button" tabindex="0" aria-pressed="false" aria-label="صورة عثمان القرميدي — اضغط لإظهار نسخة التمثال الذهبي">
         <div class="in">
-          <img src="img/otman.webp" alt="صورة عثمان القرميدي" width="900" height="900" loading="lazy">
+          <img src="img/otman-photo.webp" alt="" width="720" height="1326">
+          <span class="hint"><span class="hm">مرّر المؤشر لرؤية النسخة الذهبية</span></span>
           <span class="cap">Otman Karmidi · Designer</span>
         </div>
       </div>
@@ -714,6 +720,61 @@ if (window.gsap && window.ScrollTrigger) {
   }
 }
 
+/* portrait: liquid golden reveal (hover on desktop, tap on touch) */
+{ const el = document.getElementById('portrait'), box = el && el.querySelector('.in');
+  const A = new Image(), B = new Image(); let ready = 0;
+  const hint = el && el.querySelector('.hm'); if (hint && !fine) hint.textContent = 'المس الصورة لرؤية النسخة الذهبية';
+  if (box && document.createElement('canvas').getContext) {
+    const cv = document.createElement('canvas'), cx = cv.getContext('2d'), off = document.createElement('canvas'), ox = off.getContext('2d');
+    cv.setAttribute('aria-hidden', 'true'); box.prepend(cv);
+    const S = {r:0, x:.5, y:.4, tx:.5, ty:.4, sh:-1, on:false}; let W = 0, H = 0, D = 1, live = false, vis = false, raf = 0;
+    const size = () => { const r = box.getBoundingClientRect(); D = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height;
+      cv.width = off.width = Math.round(W*D); cv.height = off.height = Math.round(H*D); draw(performance.now()/1000); };
+    const rect = () => { const h = H*.94, w = h*A.naturalWidth/A.naturalHeight; return [(W - w)/2, H - h, w, h]; };
+    const blob = (c, t, grow) => { const cxp = S.x*W, cyp = S.y*H, R = S.r*Math.hypot(W, H)*1.3 + grow; c.beginPath();
+      for (let k = 0; k <= 72; k++) { const a = k/72*Math.PI*2;
+        const w = 1 + .07*Math.sin(3*a + t*1.3) + .045*Math.sin(5*a - t*1.9) + .03*Math.sin(9*a + t*2.6);
+        const rr = Math.max(0, R*w); k ? c.lineTo(cxp + Math.cos(a)*rr, cyp + Math.sin(a)*rr) : c.moveTo(cxp + Math.cos(a)*rr, cyp + Math.sin(a)*rr); }
+      c.closePath(); };
+    function draw(t){ if (ready < 2 || !W) return; const [x, y, w, h] = rect();
+      cx.setTransform(D, 0, 0, D, 0, 0); ox.setTransform(D, 0, 0, D, 0, 0);
+      cx.globalCompositeOperation = 'source-over'; cx.clearRect(0, 0, W, H); cx.drawImage(A, x, y, w, h);
+      if (S.r <= .001) return;
+      // erase the photo where gold is revealed, then lay the masked gold on top
+      cx.globalCompositeOperation = 'destination-out'; cx.fillStyle = '#000'; blob(cx, t, 0); cx.fill();
+      ox.globalCompositeOperation = 'source-over'; ox.clearRect(0, 0, W, H); ox.drawImage(B, x, y, w, h);
+      // metallic shimmer: a soft diagonal light band that sweeps across the gold
+      const sp = ((t*.22) % 1.6) - .3, s2 = S.sh, band = (p, a) => { const g = ox.createLinearGradient(W*(p - .35), 0, W*(p + .15), H);
+        g.addColorStop(0, 'rgba(255,240,200,0)'); g.addColorStop(.5, `rgba(255,244,214,${a})`); g.addColorStop(1, 'rgba(255,240,200,0)'); ox.fillStyle = g; ox.fillRect(0, 0, W, H); };
+      ox.globalCompositeOperation = 'source-atop'; band(sp, .16); if (s2 > -.4 && s2 < 1.4) band(s2, .42);
+      ox.globalCompositeOperation = 'destination-in'; ox.fillStyle = '#000'; blob(ox, t, 0); ox.fill();
+      cx.globalCompositeOperation = 'source-over'; cx.drawImage(off, 0, 0, W, H);
+      // molten rim along the advancing edge, only on the figure
+      if (S.r < .98) { cx.globalCompositeOperation = 'source-atop'; cx.save(); cx.shadowColor = 'rgba(255,205,110,.95)'; cx.shadowBlur = 22;
+        cx.strokeStyle = 'rgba(255,226,160,.85)'; cx.lineWidth = 3; blob(cx, t, 0); cx.stroke(); cx.lineWidth = 14; cx.strokeStyle = 'rgba(217,165,74,.28)'; cx.stroke(); cx.restore(); } }
+    const loop = () => { raf = 0; const t = performance.now()/1000;
+      S.x += (S.tx - S.x)*.12; S.y += (S.ty - S.y)*.12; draw(t); el.style.setProperty('--gv', S.r.toFixed(3));
+      if (vis && (live || S.r > .001)) raf = requestAnimationFrame(loop); };
+    const kick = () => { if (!raf && vis) raf = requestAnimationFrame(loop); };
+    const go = on => { if (S.on === on) return; S.on = on; live = true; el.classList.toggle('on', on); el.setAttribute('aria-pressed', on);
+      gsap.killTweensOf(S);
+      if (on) { gsap.to(S, {r:1, duration:RM ? .5 : 1.9, ease:'power3.inOut', onComplete:() => live = false});
+        gsap.fromTo(S, {sh:-.6}, {sh:1.5, duration:2.2, ease:'power2.inOut', delay:.6}); }
+      else gsap.to(S, {r:0, duration:RM ? .4 : 1.3, ease:'power3.inOut', onComplete:() => live = false});
+      kick(); };
+    const pt = e => { const r = box.getBoundingClientRect(); S.tx = (e.clientX - r.left)/r.width; S.ty = (e.clientY - r.top)/r.height; };
+    const onLoad = () => { if (++ready === 2) { el.classList.add('gl'); size(); } };
+    A.onload = B.onload = onLoad; A.src = 'img/otman-photo.webp'; B.src = 'img/otman-gold.webp';
+    if (window.gsap) {
+      if (fine) { el.addEventListener('pointerenter', e => { pt(e); S.x = S.tx; S.y = S.ty; go(true); });
+        el.addEventListener('pointermove', e => { pt(e); if (S.on) kick(); });
+        el.addEventListener('pointerleave', e => { pt(e); go(false); }); }
+      else el.addEventListener('click', e => { pt(e); if (!S.on) { S.x = S.tx; S.y = S.ty; } go(!S.on); });
+      el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); S.tx = S.x = .5; S.ty = S.y = .4; go(!S.on); } });
+    }
+    new ResizeObserver(size).observe(box);
+    new IntersectionObserver(es => { vis = es[0].isIntersecting; kick(); }).observe(el);
+  } }
 /* start: play the intro right away, and re-measure scroll triggers whenever fonts, images or layout change */
 if (intro) intro.play(); else state.intro = 1;
 if (window.ScrollTrigger) {
