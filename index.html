@@ -168,11 +168,12 @@ header .btn{justify-self:end}
 
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(30px,6vw,100px);align-items:center}
-.portrait{position:relative;aspect-ratio:4/5;max-width:470px;width:100%;justify-self:center;border-radius:999px 999px 26px 26px;padding:14px;background:var(--zel);background-size:40px 40px;box-shadow:0 0 0 1px var(--gold),0 60px 120px -40px #000}
-.portrait .in{position:absolute;inset:14px;border-radius:999px 999px 16px 16px;overflow:hidden;background:radial-gradient(circle at 50% 38%,#24304f,#0f0c18 70%)}
-.portrait svg{position:absolute;left:8%;top:18%;width:84%;height:auto;aspect-ratio:1;animation:spin 80s linear infinite;opacity:.9}
-.portrait img{position:absolute;left:50%;top:44%;width:52%;aspect-ratio:1;height:auto;translate:-50% -50%;border-radius:50%;object-fit:cover;border:5px solid #f2ead8;box-shadow:0 0 0 2px var(--gold),0 24px 50px #000a}
-.portrait .cap{position:absolute;bottom:26px;left:0;right:0;text-align:center}
+.portrait{position:relative;aspect-ratio:4/5;max-width:470px;width:100%;justify-self:center;border-radius:999px 999px 26px 26px;padding:12px;box-shadow:inset 0 0 0 1px var(--gold),0 0 0 10px #08070d,0 0 0 11px var(--line),0 60px 120px -40px #000}
+.portrait .in{position:absolute;inset:12px;border-radius:999px 999px 16px 16px;overflow:hidden;background:#120e18}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;transition:scale 1.4s cubic-bezier(.2,.8,.2,1)}
+.portrait:hover img{scale:1.04}
+.portrait .in::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 62%,#08070dd9);pointer-events:none}
+.portrait .cap{position:absolute;bottom:24px;left:0;right:0;z-index:1;text-align:center;color:var(--gold2)}
 .about p{color:var(--mute);font-size:21px}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
 .tools span{padding:8px 16px;border-radius:99px;font:500 14px "Space Grotesk",sans-serif;-webkit-text-stroke:0;background:var(--glass);box-shadow:inset 0 0 0 1px var(--line)}
@@ -273,7 +274,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth [data-lenis-prevent]{
 <header id="hdr">
   <a class="logo" href="#top"><i class="star"></i>عثمان القرميدي</a>
   <nav class="main" aria-label="القائمة الرئيسية">
-    <a href="#legacy">الإرث</a><a href="#work">الأعمال</a><a href="#nasheeds">الأناشيد</a><a href="#services">الخدمات</a><a href="#about">من أنا</a>
+    <a href="#legacy">الرؤية</a><a href="#work">الأعمال</a><a href="#nasheeds">الأناشيد</a><a href="#services">الخدمات</a><a href="#about">من أنا</a>
   </nav>
   <a class="btn sm" href="#contact">تواصل</a>
 </header>
@@ -298,7 +299,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth [data-lenis-prevent]{
       <div class="anchor" data-star="hero"></div>
     </div>
     <div class="h-l">
-      <p>مصمم جرافيك وموشن جرافيك، أصنع هويات بصرية وصورًا متحركة وتصاميم ثلاثية الأبعاد تحمل روح الإرث المغربي بلغة اليوم.</p>
+      <p>مصمم جرافيك وموشن جرافيك، أصمّم هويات بصرية متكاملة وأحوّلها إلى حركة نابضة بالحياة؛ من الفكرة الأولى إلى الإطار الأخير.</p>
       <a class="btn mag" href="#work">شاهد الأعمال <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 17 7 7M16 7H7v9"/></svg></a>
     </div>
     <a class="scroll" href="#legacy"><span>مرّر</span><i></i></a>
@@ -310,8 +311,8 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth [data-lenis-prevent]{
     <div class="wrap">
       <div class="legacy">
         <div>
-          <div class="eyebrow"><span class="n">01</span><i></i><span class="cap">الإرث</span></div>
-          <p class="manifesto" id="manifesto">من الزليج تعلّمتُ الإيقاع، ومن الخطّ العربي تعلّمتُ الحركة، ومن الأقواس تعلّمتُ كيف يُؤطَّر الضوء. أحمل هذا الإرث المغربي إلى هويات بصرية وصور متحركة تُصنع لليوم، وتبقى للغد.</p>
+          <div class="eyebrow"><span class="n">01</span><i></i><span class="cap">الرؤية</span></div>
+          <p class="manifesto" id="manifesto">التصميم عندي لغة قبل أن يكون شكلًا. أبني هويات بصرية واضحة ومتماسكة، ثم أمنحها الحركة لتروي قصة العلامة بإيقاع مدروس؛ كل إطار له هدف، وكل انتقال يخدم الرسالة.</p>
         </div>
         <div class="niche">
           <svg viewBox="0 0 300 400" aria-hidden="true"><path d="M40 400V190A124 124 0 1 1 260 190V400"/><path d="M60 400V193A106 106 0 1 1 240 193V400" style="stroke:#d9a54a55"/></svg>
@@ -320,9 +321,9 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth [data-lenis-prevent]{
         </div>
       </div>
       <div class="pillars">
-        <div class="pillar"><b class="gold">I</b><h3>الخط</h3><p>حروف تتحرك: شعارات وتايبوجرافي بروح الخط العربي.</p></div>
-        <div class="pillar"><b class="gold">II</b><h3>الزليج</h3><p>أنظمة هوية متكاملة، كل قطعة فيها تخدم الكل.</p></div>
-        <div class="pillar"><b class="gold">III</b><h3>الضوء</h3><p>موشن جرافيك وتصميم ثلاثي الأبعاد يمنح العلامة حياة.</p></div>
+        <div class="pillar"><b class="gold">I</b><h3>التصميم الجرافيكي</h3><p>شعارات وهويات بصرية وأدلة استخدام مبنية على فكرة واضحة، بتفاصيل دقيقة وتوازن يحافظ على حضور العلامة في كل منصة.</p></div>
+        <div class="pillar"><b class="gold">II</b><h3>الموشن جرافيك</h3><p>تحريك الشعارات والنصوص والعناصر بإيقاع مدروس وانتقالات سلسة، تجذب الانتباه وتوصل الرسالة في ثوانٍ معدودة.</p></div>
+        <div class="pillar"><b class="gold">III</b><h3>ثلاثي الأبعاد</h3><p>مجسمات ومشاهد بإضاءة وخامات واقعية، تمنح العمل عمقًا وحضورًا فاخرًا يصعب تجاهله.</p></div>
       </div>
     </div>
   </section>
@@ -365,16 +366,15 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth [data-lenis-prevent]{
     <div class="wrap about">
       <div class="portrait">
         <div class="in">
-          <svg viewBox="-3.6 -3.6 7.2 7.2" aria-hidden="true"><use href="#ros" x="-3.6" y="-3.6" width="7.2" height="7.2"/></svg>
-          <img src="img/otman.jpg" alt="صورة عثمان القرميدي" width="400" height="400">
-          <span class="cap">Otman Karmidi</span>
+          <img src="img/otman.webp" alt="صورة عثمان القرميدي" width="900" height="900" loading="lazy">
+          <span class="cap">Otman Karmidi · Designer</span>
         </div>
       </div>
       <div>
         <div class="eyebrow"><span class="n">06</span><i></i><span class="cap">من أنا</span></div>
         <h2 class="h2">مرحبًا، أنا <span class="gold">عثمان.</span></h2>
-        <p>مصمم جرافيك ذو خبرة وسجل حافل في العمل بمجال التسويق والإعلان.</p>
-        <p>متمكن من تصميم الشعارات، والهوية البصرية، والتصميم الجرافيكي، والموشن جرافيك، والتصميم ثلاثي الأبعاد، وإدارة المشاريع. محترف متمكن في الفنون والتصميم، وخريج في هذا المجال.</p>
+        <p>أنا عثمان القرميدي، مصمم جرافيك وموشن جرافيك ذو خبرة في مجال التسويق والإعلان. أعمل على تحويل أهداف العلامات التجارية إلى أنظمة بصرية واضحة وحركة مدروسة تترك أثرًا حقيقيًا لدى الجمهور.</p>
+        <p>أتخصص في تصميم الشعارات وبناء الهوية البصرية، والتصميم الجرافيكي، والموشن جرافيك، والتصميم ثلاثي الأبعاد، مع خبرة في إدارة المشاريع من الفكرة حتى التسليم. خريج في مجال الفنون والتصميم، وأؤمن بأن التفاصيل الصغيرة هي ما يصنع الفرق.</p>
         <div class="tools" id="tools"></div>
       </div>
     </div>
@@ -503,7 +503,7 @@ document.getElementById('xb').onclick = () => dlg.close();
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 
 /* text content */
-document.querySelector('.track').innerHTML = [0,1].map(() => ['الهوية البصرية','الموشن جرافيك','التصميم ثلاثي الأبعاد','الخط العربي','الإدارة الفنية','الزليج والضوء'].map(s => `<span>${s}</span>`).join('')).join('');
+document.querySelector('.track').innerHTML = [0,1].map(() => ['الهوية البصرية','الموشن جرافيك','التصميم ثلاثي الأبعاد','الخط العربي','تحريك الشعارات','الإدارة الفنية'].map(s => `<span>${s}</span>`).join('')).join('');
 document.getElementById('cols').innerHTML = [
   ['هوية متحركة','شعارات وخطوط وعناصر هوية مصممة لتتحرك عبر المنتج ووسائل التواصل والشاشات.'],
   ['ثلاثي الأبعاد','مجسمات وتصيير منتجات وحلقات متواصلة بإحساس مادي فاخر.'],
@@ -562,23 +562,20 @@ try {
     fragmentShader:`uniform float uT,uI,uA,uMs;uniform vec2 uM;varying vec2 vU;
     float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
     float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+1.),f.x),f.y);}
-    float fbm(vec2 p){float v=0.,a=.5;mat2 r=mat2(.8,.6,-.6,.8);for(int i=0;i<5;i++){v+=a*n(p);p=r*p*2.03;a*=.5;}return v;}
+    float fbm(vec2 p){float v=0.,a=.5;mat2 r=mat2(.8,.6,-.6,.8);for(int i=0;i<3;i++){v+=a*n(p);p=r*p*2.;a*=.5;}return v/.875;}
     void main(){vec2 asp=vec2(uA,1.);vec2 p=(vU-.5)*asp*2.;vec2 m=(uM-.5)*asp*2.;
-      vec2 d=p-m;float rr=dot(d,d);float a=(.35+uMs*2.2)*exp(-rr*3.);p=m+mat2(cos(a),-sin(a),sin(a),cos(a))*d;
-      float t=uT*.035;
-      vec2 q=vec2(fbm(p*1.1+t),fbm(p*1.1+vec2(5.2,1.3)-t));
-      vec2 r=vec2(fbm(p+2.8*q+vec2(1.7,9.2)+t*1.4),fbm(p+2.8*q+vec2(8.3,2.8)-t*.8));
-      float f=fbm(p+3.2*r);
-      float vein=pow(1.-abs(sin(f*15.+r.x*7.)),14.);
-      float vein2=pow(1.-abs(sin(f*9.-q.y*5.)),26.);
-      vec3 col=vec3(.031,.027,.05);
-      col=mix(col,vec3(.07,.09,.26),smoothstep(.35,.95,q.x)*.55);
-      col=mix(col,vec3(.02,.16,.12),smoothstep(.45,1.,r.y)*.45);
-      col=mix(col,vec3(.22,.07,.05),smoothstep(.6,1.,f)*.35);
-      col+=vec3(.95,.68,.3)*vein*(.25+.75*smoothstep(.35,.75,f))*.42;
-      col+=vec3(.98,.86,.6)*vein2*.22;
-      col=mix(vec3(.031,.027,.05),col,uI);
-      col*=.45+.55*smoothstep(1.5,.15,length((vU-.5)*vec2(1.3,1.)));
+      float t=uT*.025;
+      float a=fbm(p*.5+vec2(t,-t*.7));
+      float b=fbm(p*.7+a*1.6+vec2(-t*.6,t*.9));
+      float fold=.5+.5*sin((p.x*.55+p.y*.85+b*3.)*2.+t*2.5);
+      vec3 base=vec3(.031,.027,.05);
+      vec3 col=mix(base,vec3(.055,.06,.13),smoothstep(.25,.85,b)*.8);
+      col=mix(col,vec3(.075,.05,.09),smoothstep(.55,.95,a)*.45);
+      col+=vec3(.62,.44,.22)*pow(fold,9.)*.11*smoothstep(.3,.8,b);
+      col+=vec3(.3,.36,.7)*pow(1.-fold,10.)*.045;
+      float md=length(p-m);col+=vec3(.85,.62,.34)*exp(-md*md*1.4)*(.05+uMs*.1);
+      col=mix(base,col,uI);
+      col*=.6+.4*smoothstep(1.6,.2,length((vU-.5)*vec2(1.3,1.)));
       gl_FragColor=vec4(col,1.);}`});
   const mScene = new THREE.Scene(), mq = new THREE.Mesh(new THREE.PlaneGeometry(2,2), mMat); mq.frustumCulled = false; mScene.add(mq);
   const bScene = new THREE.Scene(), bq = new THREE.Mesh(new THREE.PlaneGeometry(2,2), new THREE.ShaderMaterial({depthTest:false, depthWrite:false, vertexShader:qv,
