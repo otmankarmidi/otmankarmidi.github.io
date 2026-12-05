@@ -70,7 +70,10 @@ header .btn{justify-self:end}
 .arch .fill{fill:url(#archg);stroke:none}
 .archbox .zel{position:absolute;inset:auto 6% 0 6%;height:9%;background:var(--zel);background-size:34px 34px;opacity:.55;-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent)}
 .anchor{position:absolute;pointer-events:none}
-.archbox .anchor{left:50%;top:41.6%;width:62%;aspect-ratio:1;translate:-50% -50%}
+.hfig{position:absolute;inset:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hfig .in{position:absolute;inset:0;clip-path:url(#archclip);-webkit-mask:linear-gradient(#000 80%,transparent 99%);mask:linear-gradient(#000 80%,transparent 99%)}
+.hfig canvas{position:absolute;inset:0;width:100%;height:100%}
+.hfig .in::before{content:"";position:absolute;inset:0;background:radial-gradient(42% 30% at 50% 58%,#d9a54a66,transparent 70%);opacity:var(--gv,0)}
 .h-r{justify-self:end;max-width:560px}
 .salam{display:inline-flex;align-items:center;gap:12px;margin-bottom:22px;font-size:21px;color:var(--mute)}
 .salam b{font:400 24px "Noto Sans Tifinagh",sans-serif;color:var(--gold2);-webkit-text-stroke:0}
@@ -102,7 +105,7 @@ header .btn{justify-self:end}
 .niche{position:relative;aspect-ratio:3/4;max-width:420px;justify-self:center;width:100%}
 .niche svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .niche path{fill:none;stroke:var(--gold);stroke-width:1}
-.niche .anchor{left:50%;top:44%;width:66%;aspect-ratio:1;translate:-50% -50%}
+.niche .nword{position:absolute;left:0;right:0;top:40%;translate:0 -50%;text-align:center;font-size:clamp(90px,11vw,150px);line-height:1.4;opacity:.9;filter:drop-shadow(0 0 40px #d9a54a33)}
 .niche .cap{position:absolute;bottom:4%;left:0;right:0;text-align:center}
 .pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(60px,8vw,110px)}
 .pillar{position:relative;padding:34px 28px 30px;border-radius:200px 200px 22px 22px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--line),var(--gsh);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);text-align:center;overflow:hidden}
@@ -280,14 +283,14 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth [data-lenis-prevent]{
     </div>
     <div class="archbox">
       <svg class="arch" viewBox="0 0 400 600" aria-hidden="true">
-        <defs><radialGradient id="archg" cx="50%" cy="42%" r="58%"><stop offset="0" stop-color="#d9a54a" stop-opacity=".16"/><stop offset=".6" stop-color="#3b56d9" stop-opacity=".05"/><stop offset="1" stop-color="#08070d" stop-opacity="0"/></radialGradient></defs>
+        <defs><clipPath id="archclip" clipPathUnits="objectBoundingBox"><path d="M.195 1V.5567A.365 .2433 0 1 1 .805 .5567V1Z"/></clipPath><radialGradient id="archg" cx="50%" cy="42%" r="58%"><stop offset="0" stop-color="#d9a54a" stop-opacity=".16"/><stop offset=".6" stop-color="#3b56d9" stop-opacity=".05"/><stop offset="1" stop-color="#08070d" stop-opacity="0"/></radialGradient></defs>
         <path class="fill" d="M55 600V330A166 166 0 1 1 345 330V600Z"/>
         <rect class="soft draw" x="14" y="34" width="372" height="566"/>
         <path class="draw" d="M55 600V330A166 166 0 1 1 345 330V600"/>
         <path class="draw soft" d="M78 600V334A146 146 0 1 1 322 334V600"/>
         <circle class="soft" cx="34" cy="56" r="7" fill="none" stroke="#d9a54a"/><circle class="soft" cx="366" cy="56" r="7" fill="none" stroke="#d9a54a"/>
       </svg>
-      <div class="anchor" data-star="hero"></div>
+      <div class="hfig" id="hfig" aria-hidden="true"><div class="in"></div></div>
     </div>
     <div class="h-l">
       <p>مصمم جرافيك وموشن جرافيك، أصمّم هويات بصرية متكاملة وأحوّلها إلى حركة نابضة بالحياة؛ من الفكرة الأولى إلى الإطار الأخير.</p>
@@ -307,8 +310,8 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth [data-lenis-prevent]{
         </div>
         <div class="niche">
           <svg viewBox="0 0 300 400" aria-hidden="true"><path d="M40 400V190A124 124 0 1 1 260 190V400"/><path d="M60 400V193A106 106 0 1 1 240 193V400" style="stroke:#d9a54a55"/></svg>
-          <div class="anchor" data-star="legacy" style="top:33%;width:60%"></div>
-          <span class="cap">نجمة الثمانية · ثلاثي الأبعاد</span>
+          <span class="nword gold" aria-hidden="true">أثر</span>
+          <span class="cap">فكرة · شكل · حركة</span>
         </div>
       </div>
       <div class="pillars">
@@ -375,7 +378,6 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth [data-lenis-prevent]{
   <section class="sec" id="contact">
     <div class="wrap">
       <div class="door">
-        <span class="anchor" data-star="door"></span>
         <div class="eyebrow" style="justify-content:center"><span class="n">07</span><i></i><span class="cap">تواصل</span></div>
         <h2>لنجعله <span class="gold">يتحرك.</span></h2>
         <div class="mail">
@@ -603,13 +605,7 @@ try {
     [[0xfff3e0,[0,4,0],[9,.2,9],2.2],[0x3a55ff,[-5,0,0],[.2,6,7],2.5],[0xffb45e,[5,.5,0],[.2,6,7],3],[0xe0a526,[0,-2,5],[7,3,.2],2.5],[0xffffff,[1,1,-5],[4,4,.2],1.2]]
       .forEach(([c,p,z,k]) => { const m = new THREE.Mesh(new THREE.BoxGeometry(...z), new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(k)})); m.position.set(...p); env.add(m); });
     scene.environment = pm.fromScene(env, .04).texture;
-    new THREE.GLTFLoader().load(EMBED ? 'models/star.glb' : 'models/star.json', g => {
-      const inner = g.scene, box = new THREE.Box3().setFromObject(inner), c = box.getCenter(new THREE.Vector3()), z = box.getSize(new THREE.Vector3());
-      const k = 2.2/Math.max(z.x, z.y); inner.scale.setScalar(k); inner.position.copy(c).multiplyScalar(-k);
-      const pivot = new THREE.Group(); pivot.add(inner);
-      inner.traverse(o => { if (o.isMesh) { o.material.envMapIntensity = .9; o.material.transparent = true; jMats.push(o.material); } });
-      jewel = new THREE.Group(); jewel.add(pivot); scene.add(jewel); starDone = true;
-    }, undefined, e => { starDone = true; console.warn('star model', e); });
+    starDone = true;
     addEventListener('pointerdown', () => { if (nearS > .45) kickS = 9; });
     if (fine) new THREE.GLTFLoader().load(EMBED ? 'models/cursor.glb' : 'models/cursor.json', g => curArrow(g.scene, env), undefined, e => console.warn('cursor model', e));
   } else starDone = true;
@@ -691,7 +687,8 @@ if (window.gsap && window.ScrollTrigger) {
     intro = gsap.timeline({paused:true})
       .to(state, {intro:1, duration:2.6, ease:'expo.out'}, 0)
       .fromTo('.arch .draw', {strokeDasharray:1, strokeDashoffset:1}, {strokeDashoffset:0, duration:2.6, ease:'power2.inOut', stagger:.18, clearProps:'strokeDasharray,strokeDashoffset'}, 0)
-      .from('.arch .fill,.arch circle,.archbox .zel', {opacity:0, duration:1.8}, .8)
+      .from('.arch .fill,.arch circle', {opacity:0, duration:1.8}, .8)
+      .from('.hfig', {opacity:0, yPercent:6, filter:'blur(12px)', duration:1.8, ease:'expo.out', clearProps:'filter'}, .9)
       .from('header', {yPercent:-100, opacity:0, duration:1.2, ease:'expo.out', clearProps:'transform'}, .3)
       .from('.salam', {y:24, opacity:0, filter:'blur(10px)', duration:1.1, ease:'expo.out', clearProps:'filter'}, .5)
       .from('.hero h1 .ln > span', {yPercent:110, filter:'blur(14px)', duration:1.5, ease:'expo.out', stagger:.12, clearProps:'filter'}, .55)
@@ -720,17 +717,16 @@ if (window.gsap && window.ScrollTrigger) {
   }
 }
 
-/* portrait: liquid golden reveal (hover on desktop, tap on touch) */
-{ const el = document.getElementById('portrait'), box = el && el.querySelector('.in');
+/* liquid golden reveal (hover on desktop, tap on touch): used by the hero arch and the About portrait */
+const goldReveal = (el, box, fit) => {
   const A = new Image(), B = new Image(); let ready = 0;
-  const hint = el && el.querySelector('.hm'); if (hint && !fine) hint.textContent = 'المس الصورة لرؤية النسخة الذهبية';
-  if (box && document.createElement('canvas').getContext) {
+  if (el && box && document.createElement('canvas').getContext) {
     const cv = document.createElement('canvas'), cx = cv.getContext('2d'), off = document.createElement('canvas'), ox = off.getContext('2d');
     cv.setAttribute('aria-hidden', 'true'); box.prepend(cv);
     const S = {r:0, x:.5, y:.4, tx:.5, ty:.4, sh:-1, on:false}; let W = 0, H = 0, D = 1, live = false, vis = false, raf = 0;
     const size = () => { const r = box.getBoundingClientRect(); D = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height;
       cv.width = off.width = Math.round(W*D); cv.height = off.height = Math.round(H*D); draw(performance.now()/1000); };
-    const rect = () => { const h = H*.94, w = h*A.naturalWidth/A.naturalHeight; return [(W - w)/2, H - h, w, h]; };
+    const rect = () => fit(W, H, A.naturalWidth/A.naturalHeight);
     const blob = (c, t, grow) => { const cxp = S.x*W, cyp = S.y*H, R = S.r*Math.hypot(W, H)*1.3 + grow; c.beginPath();
       for (let k = 0; k <= 72; k++) { const a = k/72*Math.PI*2;
         const w = 1 + .07*Math.sin(3*a + t*1.3) + .045*Math.sin(5*a - t*1.9) + .03*Math.sin(9*a + t*2.6);
@@ -756,7 +752,7 @@ if (window.gsap && window.ScrollTrigger) {
       S.x += (S.tx - S.x)*.12; S.y += (S.ty - S.y)*.12; draw(t); el.style.setProperty('--gv', S.r.toFixed(3));
       if (vis && (live || S.r > .001)) raf = requestAnimationFrame(loop); };
     const kick = () => { if (!raf && vis) raf = requestAnimationFrame(loop); };
-    const go = on => { if (S.on === on) return; S.on = on; live = true; el.classList.toggle('on', on); el.setAttribute('aria-pressed', on);
+    const go = on => { if (S.on === on) return; S.on = on; live = true; el.classList.toggle('on', on); if (el.hasAttribute('aria-pressed')) el.setAttribute('aria-pressed', on);
       gsap.killTweensOf(S);
       if (on) { gsap.to(S, {r:1, duration:RM ? .5 : 1.9, ease:'power3.inOut', onComplete:() => live = false});
         gsap.fromTo(S, {sh:-.6}, {sh:1.5, duration:2.2, ease:'power2.inOut', delay:.6}); }
@@ -764,6 +760,7 @@ if (window.gsap && window.ScrollTrigger) {
       kick(); };
     const pt = e => { const r = box.getBoundingClientRect(); S.tx = (e.clientX - r.left)/r.width; S.ty = (e.clientY - r.top)/r.height; };
     const onLoad = () => { if (++ready === 2) { el.classList.add('gl'); size(); } };
+    A.decoding = B.decoding = 'async';
     A.onload = B.onload = onLoad; A.src = 'img/otman-photo.webp'; B.src = 'img/otman-gold.webp';
     if (window.gsap) {
       if (fine) { el.addEventListener('pointerenter', e => { pt(e); S.x = S.tx; S.y = S.ty; go(true); });
@@ -774,7 +771,13 @@ if (window.gsap && window.ScrollTrigger) {
     }
     new ResizeObserver(size).observe(box);
     new IntersectionObserver(es => { vis = es[0].isIntersecting; kick(); }).observe(el);
-  } }
+  } };
+{ const pe = document.getElementById('portrait'), hint = pe && pe.querySelector('.hm');
+  if (hint && !fine) hint.textContent = 'المس الصورة لرؤية النسخة الذهبية';
+  goldReveal(pe, pe && pe.querySelector('.in'), (W, H, ar) => { const h = H*.94, w = h*ar; return [(W - w)/2, H - h, w, h]; });
+  const hf = document.getElementById('hfig');
+  /* hero: the figure stands inside the horseshoe, head under the dome (inner dome top is at 31% of the arch box) */
+  goldReveal(hf, hf && hf.querySelector('.in'), (W, H, ar) => { let h = H*.66, w = h*ar; if (w > W*.6) { w = W*.6; h = w/ar; } return [(W - w)/2, H - h, w, h]; }); }
 /* start: play the intro right away, and re-measure scroll triggers whenever fonts, images or layout change */
 if (intro) intro.play(); else state.intro = 1;
 if (window.ScrollTrigger) {
