@@ -244,8 +244,19 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth [data-lenis-prevent]{
 @keyframes sheen{50%{background-position:100% 0}}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
+.mbtn,.mnav{display:none}
 @media(max-width:1000px){
-  header{grid-template-columns:1fr auto}nav.main{display:none}
+  header{grid-template-columns:1fr auto auto}nav.main{display:none}
+  .mbtn{display:grid;place-content:center;gap:7px;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:#ffffff0d;box-shadow:inset 0 0 0 1px var(--line);cursor:pointer}
+  .mbtn i{display:block;width:20px;height:1.5px;background:var(--gold2);transition:transform .5s cubic-bezier(.7,0,.2,1)}
+  html.menu .mbtn i:first-child{transform:translateY(4.25px) rotate(45deg)}html.menu .mbtn i:last-child{transform:translateY(-4.25px) rotate(-45deg)}
+  .mnav{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:100px max(7vw,24px) 40px;background:radial-gradient(90% 60% at 50% 30%,#1a1424f5,#08070df7);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);clip-path:inset(0 0 100% 0);transition:clip-path .8s cubic-bezier(.7,0,.2,1),visibility 0s linear .8s;visibility:hidden}
+  html.menu .mnav{clip-path:inset(0 0 0 0);visibility:visible;transition-delay:0s}
+  .mnav > a{display:flex;align-items:baseline;gap:16px;padding:10px 0;font-size:40px;line-height:1.5;color:var(--tx);text-decoration:none;border-bottom:1px solid var(--hair);opacity:0;transform:translateY(24px);transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1)}
+  .mnav > a span{font:italic 500 18px "Cormorant Garamond",serif;color:var(--gold2);-webkit-text-stroke:0}
+  html.menu .mnav > a{opacity:1;transform:none}
+  html.menu .mnav > a:nth-child(2){transition-delay:.05s}html.menu .mnav > a:nth-child(3){transition-delay:.1s}html.menu .mnav > a:nth-child(4){transition-delay:.15s}html.menu .mnav > a:nth-child(5){transition-delay:.2s}html.menu .mnav > a:nth-child(6){transition-delay:.25s}
+  .mfoot{display:flex;gap:22px;margin-top:30px}.mfoot a{color:var(--mute);font-size:18px;text-decoration:none}
   .hero{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;padding-top:96px;gap:18px}
   .archbox{height:52svh;order:-1}.h-r,.h-l{justify-self:center;max-width:620px}.h-l{padding-bottom:40px}.salam{justify-content:center}
   .h-meta{display:none}.scroll{display:none}
@@ -257,9 +268,34 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth [data-lenis-prevent]{
   .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:70px}.steps::before,.steps .rail{display:none}
 }
 @media(max-width:600px){
-  body{font-size:18px}.vids,.cols,.steps{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr)}
-  .archbox{height:46svh}.hero h1{font-size:50px}.h-l p{font-size:18px}
-  .pwin .num{bottom:-18px}.manifesto{font-size:27px}
+  /* phone: one clear column, tighter rhythm, nothing oversized */
+  body{font-size:18px}.facts{grid-template-columns:minmax(0,1fr)}
+  header{padding:10px 16px;gap:10px}.logo{font-size:20px}header .btn.sm{min-height:42px;padding:0 18px}
+  .sec{padding-block:76px}.sechead{margin-bottom:34px;gap:14px}.sechead p{font-size:17px}
+  .eyebrow{margin-bottom:16px}.h2{font-size:44px}
+  .hero{min-height:0;padding:86px 18px 40px;gap:6px}
+  .archbox{height:auto;width:min(80vw,340px)}
+  .salam{margin:10px 0 6px;font-size:18px}
+  .hero h1{font-size:46px;line-height:1.1}
+  .h-l{padding-bottom:0}.h-l p{font-size:18px;margin-bottom:20px;max-width:34ch;margin-inline:auto}
+  .manifesto{font-size:26px;line-height:1.7}
+  .niche{max-width:210px;margin-top:10px}.niche .nword{font-size:86px}
+  .pillars{margin-top:44px;gap:14px}.pillar{padding:26px 22px 24px;border-radius:140px 140px 20px 20px}.pillar b{margin:10px 0 8px;font-size:32px}.pillar h3{font-size:28px}.pillar p{font-size:17px}
+  .projs{gap:64px}.proj{gap:26px}.pwin{aspect-ratio:4/3}.pwin .num{bottom:-14px;inset-inline-start:-4px;font-size:68px}
+  .ptxt .cap{margin-bottom:8px}.ptxt h3{font-size:30px;margin-bottom:10px}
+  .ptxt p{font-size:17px;margin-bottom:16px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+  .ptxt dl{font-size:15px;padding:14px 0;margin-bottom:18px;gap:6px 16px}
+  .vids{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
+  .vthumb{border-radius:14px}.vplay{width:44px;height:44px}.vplay svg{width:18px;height:18px}.vn{font-size:24px;inset-inline-start:10px;bottom:8px}
+  .vmeta{flex-direction:column;gap:2px;padding:10px 2px 0}.vmeta h3{font-size:19px}.vmeta span{font-size:14px}
+  .cols{grid-template-columns:minmax(0,1fr);gap:14px}
+  .col{min-height:0;padding:150px 24px 26px;border-radius:160px 160px 20px 20px}.col .ico{width:120px;top:20px}.col h3{font-size:28px}.col p{font-size:17px}
+  .steps{grid-template-columns:minmax(0,1fr);row-gap:30px;padding:0 50px 0 0}
+  .steps::before{display:block;inset:8px auto;inset-inline-start:13px;width:1px;height:auto}
+  .step::before{top:2px;inset-inline-start:-50px}.step h3{font-size:28px;margin:2px 0 6px}.step p{font-size:17px}
+  .about{gap:44px}.about > div:last-child{order:-1}.portrait{max-width:330px}.about p{font-size:18px}
+  .door{padding:56px 20px 30px;border-radius:200px 200px 24px 24px}.door h2{font-size:50px}
+  .mail{gap:10px}.mail .btn{min-height:46px;padding:0 20px;font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -275,7 +311,12 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth [data-lenis-prevent]{
     <a href="#legacy">الرؤية</a><a href="#work">الأعمال</a><a href="#nasheeds">الأناشيد</a><a href="#services">الخدمات</a><a href="#about">من أنا</a>
   </nav>
   <a class="btn sm" href="#contact">تواصل</a>
+  <button class="mbtn" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button>
 </header>
+<nav class="mnav" id="mnav" aria-label="قائمة الجوال" inert>
+  <a href="#legacy"><span>01</span>الرؤية</a><a href="#work"><span>02</span>الأعمال</a><a href="#nasheeds"><span>03</span>الأناشيد</a><a href="#services"><span>04</span>الخدمات</a><a href="#about"><span>06</span>من أنا</a><a href="#contact"><span>07</span>تواصل</a>
+  <div class="mfoot"><a href="https://www.behance.net/otmankarmidi">بيهانس</a><a href="https://www.instagram.com/otmankarmidi">إنستغرام</a></div>
+</nav>
 
 <main id="top">
   <section class="hero" aria-label="مقدمة">
@@ -784,6 +825,13 @@ const goldReveal = (el, box, fit) => {
   const hf = document.getElementById('hfig');
   /* hero: a large bust inside the horseshoe; head just under the dome (outer dome top is at 27% of the arch box), legs run off the bottom */
   goldReveal(hf, hf && hf.querySelector('.in'), (W, H, ar) => { const h = H*.92, w = h*ar; return [(W - w)/2, H*.285, w, h]; }); }
+/* mobile menu */
+{ const mb = document.querySelector('.mbtn'), mn = document.getElementById('mnav'), H = document.documentElement;
+  const set = on => { H.classList.toggle('menu', on); mb.setAttribute('aria-expanded', on); mb.setAttribute('aria-label', on ? 'إغلاق القائمة' : 'فتح القائمة');
+    if (on) mn.removeAttribute('inert'); else mn.setAttribute('inert', ''); if (LEN) on ? LEN.stop() : LEN.start(); };
+  mb.addEventListener('click', () => set(!H.classList.contains('menu')));
+  mn.querySelectorAll('a').forEach(a => a.addEventListener('click', () => set(false), true));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && H.classList.contains('menu')) set(false); }); }
 /* start: play the intro right away, and re-measure scroll triggers whenever fonts, images or layout change */
 if (intro) intro.play(); else state.intro = 1;
 if (window.ScrollTrigger) {
