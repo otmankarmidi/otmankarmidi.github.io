@@ -312,6 +312,7 @@ input:focus,textarea:focus{outline:0;border-color:#ff6fb5;box-shadow:0 0 0 4px #
 </dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
@@ -444,6 +445,7 @@ try {
   const canvas = document.getElementById('gl');
   const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:false, powerPreference:'high-performance'});
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setClearColor(0x07060d, 1); renderer.autoClear = false;
+  renderer.outputEncoding = THREE.sRGBEncoding; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1;
   const bg = new THREE.Scene(), scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, 1, .1, 50);
   cam.position.z = 6;
   const rt = new THREE.WebGLRenderTarget(2, 2, {minFilter:THREE.LinearFilter, magFilter:THREE.LinearFilter});
@@ -481,6 +483,26 @@ try {
     const m = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 16), glassMat(.2, .06)); m.userData={x,y,r,ph}; scene.add(m); return m; });
   const blob = glass;
 
+  /* the Moroccan star jewel (GLB): main hero object, follows the cursor; the glass blob stays as a fallback */
+  let jewel = null, inner = null, nearS = 0, spin = 0, kickS = 0, lastT = 0; const jMats = [];
+  const key = new THREE.DirectionalLight(0xfff1dc, 1.6), rim = new THREE.PointLight(0xff4f9e, 4, 10), rim2 = new THREE.PointLight(0x4f6bff, 3, 10);
+  scene.add(key, rim, rim2, new THREE.HemisphereLight(0xd8dcff, 0x1a0f22, .5));
+  if (THREE.GLTFLoader) {
+    const pm = new THREE.PMREMGenerator(renderer), env = new THREE.Scene();
+    env.background = new THREE.Color(0x0b0912);
+    [[0xfff3e0,[0,4,0],[9,.2,9],2.2],[0x3a55ff,[-5,0,0],[.2,6,7],3],[0xff2e88,[5,.5,0],[.2,6,7],3],[0xe0a526,[0,-2,5],[7,3,.2],2.5],[0xffffff,[1,1,-5],[4,4,.2],1.2]]
+      .forEach(([c,p,z,k]) => { const m = new THREE.Mesh(new THREE.BoxGeometry(...z), new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(k)})); m.position.set(...p); env.add(m); });
+    scene.environment = pm.fromScene(env, .04).texture;
+    new THREE.GLTFLoader().load('models/star.glb', g => {
+      inner = g.scene; const box = new THREE.Box3().setFromObject(inner), c = box.getCenter(new THREE.Vector3()), z = box.getSize(new THREE.Vector3());
+      const k = 2.2/Math.max(z.x, z.y); inner.scale.setScalar(k); inner.position.copy(c).multiplyScalar(-k);
+      const pivot = new THREE.Group(); pivot.add(inner);
+      inner.traverse(o => { if (o.isMesh) { o.material.envMapIntensity = .85; o.material.transparent = true; jMats.push(o.material); } });
+      jewel = new THREE.Group(); jewel.add(pivot); scene.add(jewel); glass.visible = false;
+    }, undefined, e => console.warn('star model', e));
+    addEventListener('pointerdown', () => { if (nearS > .45) kickS = 9; });
+  }
+
   /* aurora: soft additive light pools in Majorelle, rose, saffron and sky */
   const aMat = c => new THREE.ShaderMaterial({transparent:true, depthWrite:false, blending:THREE.AdditiveBlending,
     uniforms:{uC:{value:new THREE.Color(c)},uO:{value:.5}},
@@ -492,8 +514,8 @@ try {
   let rose = null;
   { const img = new Image(), sym = document.getElementById('ros');
     img.onload = () => { const c = document.createElement('canvas'); c.width = c.height = 1024; c.getContext('2d').drawImage(img,0,0,1024,1024);
-      const tex = new THREE.CanvasTexture(c); tex.anisotropy = 4;
-      rose = new THREE.Mesh(new THREE.PlaneGeometry(4.3,4.3), new THREE.MeshBasicMaterial({map:tex, transparent:true, depthWrite:false, opacity:1}));
+      const tex = new THREE.CanvasTexture(c); tex.anisotropy = 4; tex.encoding = THREE.sRGBEncoding;
+      rose = new THREE.Mesh(new THREE.PlaneGeometry(4.3,4.3), new THREE.MeshBasicMaterial({map:tex, transparent:true, depthWrite:false, opacity:1, toneMapped:false}));
       bg.add(rose); };
     img.src = URL.createObjectURL(new Blob(['<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3.6 -3.6 7.2 7.2" width="1024" height="1024">'+sym.innerHTML+'</svg>'],{type:'image/svg+xml'})); }
 
@@ -519,7 +541,22 @@ try {
       m.scale.setScalar(s*d.r*1.8*state.intro); m.rotation.set(t*.4+d.ph, t*.3, 0); });
     aur.forEach(m => { const d=m.userData; m.position.x = glass.position.x*1.4 + d.x*1.6 + Math.sin(t*.13+d.ph)*.9; m.position.y = glass.position.y*1.4 + d.y*1.4 + Math.cos(t*.11+d.ph)*.7;
       m.material.uniforms.uO.value = .42*state.glow*state.intro; });
-    if (rose) { rose.position.set(glass.position.x*.92, glass.position.y*.92, -1.2); rose.scale.setScalar(s); rose.rotation.set(-sm.y*.35, sm.x*.35, t*.06); rose.material.opacity = state.op*.8*state.intro; }
+    if (jewel) {
+      const dt = Math.min(t - lastT, .05); lastT = t;
+      const sp = glass.position.clone().project(cam), px = (sp.x*.5+.5)*innerWidth, py = (-sp.y*.5+.5)*innerHeight;
+      const reach = Math.max(140, glass.scale.x*innerHeight*.28), dd = Math.hypot(mouse.x-px, mouse.y-py);
+      nearS += ((fine ? 1 - THREE.MathUtils.smoothstep(dd, reach*.35, reach*1.6) : 0) - nearS)*.08;
+      spin += (.18 + nearS*1.6 + Math.min(Math.abs(state.v)*.012, 2.5) + kickS)*dt; kickS *= .94;
+      jewel.position.copy(glass.position); jewel.scale.setScalar(glass.scale.x*(1 + nearS*.1));
+      const lx = fine ? (mouse.x-px)/innerWidth : sm.x*.5, ly = fine ? (mouse.y-py)/innerHeight : -sm.y*.5;
+      jewel.rotation.x += ((ly*1.1 + Math.sin(t*.4)*.08) - jewel.rotation.x)*.07;
+      jewel.rotation.y += ((lx*1.4 + Math.sin(t*.3)*.15) - jewel.rotation.y)*.07;
+      jewel.children[0].rotation.z = -spin;
+      key.position.set(jewel.position.x + sm.x*4, jewel.position.y + sm.y*3 + 1.5, 4);
+      rim.position.set(jewel.position.x - 2.2 - sm.x, jewel.position.y + 1, 1.5); rim2.position.set(jewel.position.x + 2.2, jewel.position.y - 1.2 - sm.y, 1.5);
+      jMats.forEach(m => m.opacity = state.gop*state.intro);
+    }
+    if (rose) { rose.position.set(glass.position.x*.92, glass.position.y*.92, -1.2); rose.scale.setScalar(s); rose.rotation.set(-sm.y*.35, sm.x*.35, t*.06); rose.material.opacity = state.op*(jewel ? .14 : .8)*state.intro; }
     renderer.setRenderTarget(rt); renderer.clear(); renderer.render(bg, cam);
     renderer.setRenderTarget(null); renderer.clear(); renderer.render(bg, cam); renderer.render(scene, cam);
   })();
