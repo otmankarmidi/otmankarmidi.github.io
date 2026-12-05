@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="loading">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -224,18 +224,6 @@ dialog::backdrop{background:#030208b3;-webkit-backdrop-filter:blur(14px);backdro
 html.nocur,html.nocur *{cursor:none!important}html.nocur input,html.nocur textarea{cursor:text!important}html.nocur .cur{display:none}
 @media(hover:none){.cur,.cur2{display:none}}
 
-/* loading screen */
-html.loading{overflow:hidden}
-#pre{position:fixed;inset:0;z-index:95;display:grid;place-items:center;background:radial-gradient(60% 50% at 50% 45%,#1a1424,#08070d 72%);clip-path:inset(0 0 0 0)}
-#pre .pc{display:grid;justify-items:center;gap:26px}
-#pre .ps{position:relative;width:110px;height:110px;filter:drop-shadow(0 0 30px #d9a54a55)}
-#pre .ps i{position:absolute;inset:0;background:conic-gradient(from 0deg,#a8742a,#f3d491,#1fae86,#3b56d9,#c8553d,#a8742a);animation:spin 3.2s linear infinite}
-#pre .ps i:nth-child(2){inset:14px;background:#0f0b16;animation-direction:reverse;animation-duration:6s}
-#pre .ps i:nth-child(3){inset:30px;background:var(--goldT);animation-duration:2.4s}
-#pre .pname{font-size:32px;-webkit-text-stroke:.8px currentColor}
-#pre .pb{width:200px;height:1px;background:#ffffff1a;overflow:hidden}
-#pre .pb i{display:block;height:100%;background:var(--goldT);transform-origin:100% 50%;transform:scaleX(0)}
-#pre .pn{direction:ltr;font:500 13px "Space Grotesk",sans-serif;letter-spacing:.3em;color:var(--mute);-webkit-text-stroke:0}
 
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}.lenis.lenis-stopped{overflow:clip}
 .w{display:inline-block}
@@ -265,8 +253,6 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth [data-lenis-prevent]{
 </style>
 </head>
 <body>
-<noscript><style>#pre{display:none}html.loading{overflow:auto}</style></noscript>
-<div id="pre" aria-hidden="true"><div class="pc"><div class="ps"><i class="star"></i><i class="star"></i><i class="star"></i></div><div class="pname">عثمان القرميدي</div><div class="pb"><i></i></div><div class="pn">000</div></div></div>
 <canvas id="gl" aria-hidden="true"></canvas><div class="vig" aria-hidden="true"></div><div class="prog" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ros" viewBox="-3.6 -3.6 7.2 7.2"><g stroke="#f3ebe4" stroke-width=".09" stroke-linejoin="round"><polygon points="-0.776,-2.898 0.000,-3.450 0.776,-2.898 0.000,-2.800" fill="#b4552f"/><polygon points="2.121,-2.121 2.988,-1.725 2.898,-0.776 2.425,-1.400" fill="#b4552f"/><polygon points="2.898,0.776 2.988,1.725 2.121,2.121 2.425,1.400" fill="#b4552f"/><polygon points="0.776,2.898 0.000,3.450 -0.776,2.898 0.000,2.800" fill="#b4552f"/><polygon points="-2.121,2.121 -2.988,1.725 -2.898,0.776 -2.425,1.400" fill="#b4552f"/><polygon points="-2.898,-0.776 -2.988,-1.725 -2.121,-2.121 -2.425,-1.400" fill="#b4552f"/><polygon points="0.000,-2.800 0.647,-2.415 1.400,-2.425 0.776,-2.898" fill="#b27a5a"/><polygon points="0.000,-2.000 0.647,-2.415 0.000,-2.800 -0.647,-2.415" fill="#b98b2e"/><polygon points="0.000,-2.000 0.189,-1.538 0.492,-1.835 0.606,-1.427 1.000,-1.732 0.647,-2.415" fill="#b27a5a"/><polygon points="0.000,-1.000 0.189,-1.538 0.000,-2.000 -0.189,-1.538" fill="#9c8d7c"/><polygon points="0.000,-1.000 0.160,-0.599 0.500,-0.866 0.606,-1.427 0.492,-1.835 0.189,-1.538" fill="#a9714f"/><polygon points="1.400,-2.425 1.768,-1.768 2.425,-1.400 2.121,-2.121" fill="#a9714f"/><polygon points="1.000,-1.732 1.768,-1.768 1.400,-2.425 0.647,-2.415" fill="#b98b2e"/><polygon points="1.000,-1.732 0.933,-1.238 1.344,-1.344 1.238,-0.933 1.732,-1.000 1.768,-1.768" fill="#9c8d7c"/><polygon points="0.500,-0.866 0.933,-1.238 1.000,-1.732 0.606,-1.427" fill="#9c8d7c"/><polygon points="0.500,-0.866 0.438,-0.438 0.866,-0.500 1.238,-0.933 1.344,-1.344 0.933,-1.238" fill="#b98b2e"/><polygon points="2.425,-1.400 2.415,-0.647 2.800,0.000 2.898,-0.776" fill="#b27a5a"/><polygon points="1.732,-1.000 2.415,-0.647 2.425,-1.400 1.768,-1.768" fill="#b98b2e"/><polygon points="1.732,-1.000 1.427,-0.606 1.835,-0.492 1.538,-0.189 2.000,0.000 2.415,-0.647" fill="#b27a5a"/><polygon points="0.866,-0.500 1.427,-0.606 1.732,-1.000 1.238,-0.933" fill="#9c8d7c"/><polygon points="0.866,-0.500 0.599,-0.160 1.000,0.000 1.538,-0.189 1.835,-0.492 1.427,-0.606" fill="#a9714f"/><polygon points="2.800,0.000 2.415,0.647 2.425,1.400 2.898,0.776" fill="#a9714f"/><polygon points="2.000,0.000 2.415,0.647 2.800,0.000 2.415,-0.647" fill="#b98b2e"/><polygon points="2.000,0.000 1.538,0.189 1.835,0.492 1.427,0.606 1.732,1.000 2.415,0.647" fill="#9c8d7c"/><polygon points="1.000,0.000 1.538,0.189 2.000,0.000 1.538,-0.189" fill="#9c8d7c"/><polygon points="1.000,0.000 0.599,0.160 0.866,0.500 1.427,0.606 1.835,0.492 1.538,0.189" fill="#b98b2e"/><polygon points="2.425,1.400 1.768,1.768 1.400,2.425 2.121,2.121" fill="#b27a5a"/><polygon points="1.732,1.000 1.768,1.768 2.425,1.400 2.415,0.647" fill="#b98b2e"/><polygon points="1.732,1.000 1.238,0.933 1.344,1.344 0.933,1.238 1.000,1.732 1.768,1.768" fill="#b27a5a"/><polygon points="0.866,0.500 1.238,0.933 1.732,1.000 1.427,0.606" fill="#9c8d7c"/><polygon points="0.866,0.500 0.438,0.438 0.500,0.866 0.933,1.238 1.344,1.344 1.238,0.933" fill="#a9714f"/><polygon points="1.400,2.425 0.647,2.415 0.000,2.800 0.776,2.898" fill="#a9714f"/><polygon points="1.000,1.732 0.647,2.415 1.400,2.425 1.768,1.768" fill="#b98b2e"/><polygon points="1.000,1.732 0.606,1.427 0.492,1.835 0.189,1.538 0.000,2.000 0.647,2.415" fill="#9c8d7c"/><polygon points="0.500,0.866 0.606,1.427 1.000,1.732 0.933,1.238" fill="#9c8d7c"/><polygon points="0.500,0.866 0.160,0.599 0.000,1.000 0.189,1.538 0.492,1.835 0.606,1.427" fill="#b98b2e"/><polygon points="0.000,2.800 -0.647,2.415 -1.400,2.425 -0.776,2.898" fill="#b27a5a"/><polygon points="0.000,2.000 -0.647,2.415 0.000,2.800 0.647,2.415" fill="#b98b2e"/><polygon points="0.000,2.000 -0.189,1.538 -0.492,1.835 -0.606,1.427 -1.000,1.732 -0.647,2.415" fill="#b27a5a"/><polygon points="0.000,1.000 -0.189,1.538 0.000,2.000 0.189,1.538" fill="#9c8d7c"/><polygon points="0.000,1.000 -0.160,0.599 -0.500,0.866 -0.606,1.427 -0.492,1.835 -0.189,1.538" fill="#a9714f"/><polygon points="-1.400,2.425 -1.768,1.768 -2.425,1.400 -2.121,2.121" fill="#a9714f"/><polygon points="-1.000,1.732 -1.768,1.768 -1.400,2.425 -0.647,2.415" fill="#b98b2e"/><polygon points="-1.000,1.732 -0.933,1.238 -1.344,1.344 -1.238,0.933 -1.732,1.000 -1.768,1.768" fill="#9c8d7c"/><polygon points="-0.500,0.866 -0.933,1.238 -1.000,1.732 -0.606,1.427" fill="#9c8d7c"/><polygon points="-0.500,0.866 -0.438,0.438 -0.866,0.500 -1.238,0.933 -1.344,1.344 -0.933,1.238" fill="#b98b2e"/><polygon points="-2.425,1.400 -2.415,0.647 -2.800,0.000 -2.898,0.776" fill="#b27a5a"/><polygon points="-1.732,1.000 -2.415,0.647 -2.425,1.400 -1.768,1.768" fill="#b98b2e"/><polygon points="-1.732,1.000 -1.427,0.606 -1.835,0.492 -1.538,0.189 -2.000,0.000 -2.415,0.647" fill="#b27a5a"/><polygon points="-0.866,0.500 -1.427,0.606 -1.732,1.000 -1.238,0.933" fill="#9c8d7c"/><polygon points="-0.866,0.500 -0.599,0.160 -1.000,0.000 -1.538,0.189 -1.835,0.492 -1.427,0.606" fill="#a9714f"/><polygon points="-2.800,0.000 -2.415,-0.647 -2.425,-1.400 -2.898,-0.776" fill="#a9714f"/><polygon points="-2.000,0.000 -2.415,-0.647 -2.800,0.000 -2.415,0.647" fill="#b98b2e"/><polygon points="-2.000,0.000 -1.538,-0.189 -1.835,-0.492 -1.427,-0.606 -1.732,-1.000 -2.415,-0.647" fill="#9c8d7c"/><polygon points="-1.000,0.000 -1.538,-0.189 -2.000,0.000 -1.538,0.189" fill="#9c8d7c"/><polygon points="-1.000,0.000 -0.599,-0.160 -0.866,-0.500 -1.427,-0.606 -1.835,-0.492 -1.538,-0.189" fill="#b98b2e"/><polygon points="-2.425,-1.400 -1.768,-1.768 -1.400,-2.425 -2.121,-2.121" fill="#b27a5a"/><polygon points="-1.732,-1.000 -1.768,-1.768 -2.425,-1.400 -2.415,-0.647" fill="#b98b2e"/><polygon points="-1.732,-1.000 -1.238,-0.933 -1.344,-1.344 -0.933,-1.238 -1.000,-1.732 -1.768,-1.768" fill="#b27a5a"/><polygon points="-0.866,-0.500 -1.238,-0.933 -1.732,-1.000 -1.427,-0.606" fill="#9c8d7c"/><polygon points="-0.866,-0.500 -0.438,-0.438 -0.500,-0.866 -0.933,-1.238 -1.344,-1.344 -1.238,-0.933" fill="#a9714f"/><polygon points="-1.400,-2.425 -0.647,-2.415 -0.000,-2.800 -0.776,-2.898" fill="#a9714f"/><polygon points="-1.000,-1.732 -0.647,-2.415 -1.400,-2.425 -1.768,-1.768" fill="#b98b2e"/><polygon points="-1.000,-1.732 -0.606,-1.427 -0.492,-1.835 -0.189,-1.538 -0.000,-2.000 -0.647,-2.415" fill="#9c8d7c"/><polygon points="-0.500,-0.866 -0.606,-1.427 -1.000,-1.732 -0.933,-1.238" fill="#9c8d7c"/><polygon points="-0.500,-0.866 -0.160,-0.599 -0.000,-1.000 -0.189,-1.538 -0.492,-1.835 -0.606,-1.427" fill="#b98b2e"/><polygon points="0.000,-1.000 0.160,-0.599 0.500,-0.866 0.438,-0.438 0.866,-0.500 0.599,-0.160 1.000,0.000 0.599,0.160 0.866,0.500 0.438,0.438 0.500,0.866 0.160,0.599 0.000,1.000 -0.160,0.599 -0.500,0.866 -0.438,0.438 -0.866,0.500 -0.599,0.160 -1.000,0.000 -0.599,-0.160 -0.866,-0.500 -0.438,-0.438 -0.500,-0.866 -0.160,-0.599" fill="#b4552f"/><polygon points="0.642,-2.395 0.660,-2.214 0.834,-2.158 0.667,-2.084 0.668,-1.902 0.546,-2.038 0.373,-1.981 0.465,-2.139 0.357,-2.286 0.535,-2.247" fill="#b4552f"/><polygon points="1.754,-1.754 1.678,-1.587 1.801,-1.452 1.620,-1.472 1.529,-1.313 1.492,-1.492 1.313,-1.529 1.472,-1.620 1.452,-1.801 1.587,-1.678" fill="#b4552f"/><polygon points="2.395,-0.642 2.247,-0.535 2.286,-0.357 2.139,-0.465 1.981,-0.373 2.038,-0.546 1.902,-0.668 2.084,-0.667 2.158,-0.834 2.214,-0.660" fill="#b4552f"/><polygon points="2.395,0.642 2.214,0.660 2.158,0.834 2.084,0.667 1.902,0.668 2.038,0.546 1.981,0.373 2.139,0.465 2.286,0.357 2.247,0.535" fill="#b4552f"/><polygon points="1.754,1.754 1.587,1.678 1.452,1.801 1.472,1.620 1.313,1.529 1.492,1.492 1.529,1.313 1.620,1.472 1.801,1.452 1.678,1.587" fill="#b4552f"/><polygon points="0.642,2.395 0.535,2.247 0.357,2.286 0.465,2.139 0.373,1.981 0.546,2.038 0.668,1.902 0.667,2.084 0.834,2.158 0.660,2.214" fill="#b4552f"/><polygon points="-0.642,2.395 -0.660,2.214 -0.834,2.158 -0.667,2.084 -0.668,1.902 -0.546,2.038 -0.373,1.981 -0.465,2.139 -0.357,2.286 -0.535,2.247" fill="#b4552f"/><polygon points="-1.754,1.754 -1.678,1.587 -1.801,1.452 -1.620,1.472 -1.529,1.313 -1.492,1.492 -1.313,1.529 -1.472,1.620 -1.452,1.801 -1.587,1.678" fill="#b4552f"/><polygon points="-2.395,0.642 -2.247,0.535 -2.286,0.357 -2.139,0.465 -1.981,0.373 -2.038,0.546 -1.902,0.668 -2.084,0.667 -2.158,0.834 -2.214,0.660" fill="#b4552f"/><polygon points="-2.395,-0.642 -2.214,-0.660 -2.158,-0.834 -2.084,-0.667 -1.902,-0.668 -2.038,-0.546 -1.981,-0.373 -2.139,-0.465 -2.286,-0.357 -2.247,-0.535" fill="#b4552f"/><polygon points="-1.754,-1.754 -1.587,-1.678 -1.452,-1.801 -1.472,-1.620 -1.313,-1.529 -1.492,-1.492 -1.529,-1.313 -1.620,-1.472 -1.801,-1.452 -1.678,-1.587" fill="#b4552f"/><polygon points="-0.642,-2.395 -0.535,-2.247 -0.357,-2.286 -0.465,-2.139 -0.373,-1.981 -0.546,-2.038 -0.668,-1.902 -0.667,-2.084 -0.834,-2.158 -0.660,-2.214" fill="#b4552f"/></g></symbol></svg>
 <div class="cur" aria-hidden="true"></div><div class="cur2" aria-hidden="true"></div>
@@ -547,7 +533,7 @@ if (fine) {
 
 /* WebGL: liquid ebru marbling under everything + the 3D star that lives in the arches */
 let starDone = false, intro = null, LEN = null;
-const state = {glow:1, v:0, vt:0, intro:(window.gsap && !RM) ? 0 : 1};
+const state = {glow:1, v:0, vt:0, intro:window.gsap ? 0 : 1};
 try {
   const canvas = document.getElementById('gl');
   const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:false, powerPreference:'high-performance'});
@@ -687,14 +673,14 @@ const split = el => { const out = []; [...el.childNodes].forEach(n => {
 if (window.gsap && window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.create({onUpdate: self => { state.vt = self.getVelocity(); }});
-  if (!RM) {
-    if (window.Lenis) {
-      const lenis = LEN = new Lenis({lerp:.085, smoothWheel:true}); lenis.stop();
+  {
+    if (window.Lenis && !RM) {
+      const lenis = LEN = new Lenis({lerp:.1, smoothWheel:true});
       lenis.on('scroll', ScrollTrigger.update);
       gsap.ticker.add(t => lenis.raf(t*1000)); gsap.ticker.lagSmoothing(0);
       document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
         const el = document.querySelector(a.getAttribute('href')); if (!el) return; e.preventDefault(); lenis.scrollTo(el, {offset:-70, duration:1.8}); }));
-      new MutationObserver(() => dlg.open ? lenis.stop() : (!document.getElementById('pre') && lenis.start())).observe(dlg, {attributes:true, attributeFilter:['open']});
+      new MutationObserver(() => dlg.open ? lenis.stop() : lenis.start()).observe(dlg, {attributes:true, attributeFilter:['open']});
     }
     intro = gsap.timeline({paused:true})
       .to(state, {intro:1, duration:2.6, ease:'expo.out'}, 0)
@@ -717,9 +703,9 @@ if (window.gsap && window.ScrollTrigger) {
         .from(el.querySelector('.num'), {yPercent:70, opacity:0, duration:1.4, ease:'expo.out'}, .5)
         .from(el.querySelectorAll('.ptxt > *'), {y:30, opacity:0, duration:1.1, ease:'expo.out', stagger:.08}, .35);
       gsap.fromTo(img, {yPercent:-6}, {yPercent:6, ease:'none', scrollTrigger:{trigger:el, start:'top bottom', end:'bottom top', scrub:true}}); });
-    const pop = '.pillar,.vcard,.col,.step,.portrait,.about .tools span,.door .mail,.door form,.fbar';
+    const pop = '.pillar,.vcard,.col,.step,.portrait,.about .tools span,.door .mail,.door form';
     gsap.set(pop, {y:50, opacity:0});
-    ScrollTrigger.batch(pop, {start:'top 90%', once:true, onEnter: b => gsap.to(b, {y:0, opacity:1, duration:1.2, ease:'expo.out', stagger:.09})});
+    ScrollTrigger.batch(pop, {start:'top 94%', once:true, onEnter: b => gsap.to(b, {y:0, opacity:1, duration:1.2, ease:'expo.out', stagger:.09})});
     gsap.to('.steps .rail', {scaleX:1, ease:'none', scrollTrigger:{trigger:'.steps', start:'top 75%', end:'bottom 55%', scrub:true}});
     gsap.fromTo('.bigname', {yPercent:45, opacity:.2}, {yPercent:0, opacity:1, ease:'none', scrollTrigger:{trigger:'footer', start:'top bottom', end:'bottom bottom', scrub:true}});
     const sk = gsap.quickTo('.track span', 'skewX', {duration:.6, ease:'power3'});
@@ -728,20 +714,14 @@ if (window.gsap && window.ScrollTrigger) {
   }
 }
 
-/* loading screen: waits for the page and the 3D star (max 9 s), then wipes away and starts the intro */
-{ const pre = document.getElementById('pre'), num = pre.querySelector('.pn'), bar = pre.querySelector('.pb i'), t0 = performance.now();
-  let loaded = document.readyState === 'complete', p = 0, out = false, last = t0; addEventListener('load', () => loaded = true);
-  const finish = () => { out = true; document.documentElement.classList.remove('loading'); if (LEN) LEN.start();
-    const go = () => { pre.remove(); if (intro) intro.play(); else state.intro = 1; };
-    if (window.gsap && !RM) gsap.timeline()
-      .to('#pre .pc', {scale:.85, opacity:0, filter:'blur(8px)', duration:.6, ease:'power3.in'})
-      .to(pre, {clipPath:'inset(0% 0% 100% 0%)', duration:1.05, ease:'expo.inOut'}, '-=.15')
-      .add(go, '-=.6');
-    else go(); };
-  (function step(){ if (out) return; const now = performance.now(), el = now - t0, dt = Math.min((now - last)/1000, .25); last = now;
-    const ok = (starDone && loaded && el > 1300) || el > 9000;
-    p += ((ok ? 100 : 92) - p)*(1 - Math.exp(-dt*(ok ? 9 : 1.1))); num.textContent = String(Math.round(p)).padStart(3, '0');
-    bar.style.transform = `scaleX(${p/100})`; if (ok && p > 99.5) { num.textContent = '100'; finish(); return; } requestAnimationFrame(step); })();
+/* start: play the intro right away, and re-measure scroll triggers whenever fonts, images or layout change */
+if (intro) intro.play(); else state.intro = 1;
+if (window.ScrollTrigger) {
+  let rt; const refresh = () => { clearTimeout(rt); rt = setTimeout(() => ScrollTrigger.refresh(), 120); };
+  addEventListener('load', refresh);
+  if (document.fonts) document.fonts.ready.then(refresh);
+  document.querySelectorAll('img').forEach(im => { if (!im.complete) im.addEventListener('load', refresh, {once:true}); });
+  if (window.ResizeObserver) { let h0 = 0; new ResizeObserver(() => { const h = document.body.scrollHeight; if (Math.abs(h - h0) > 2) { h0 = h; refresh(); } }).observe(document.body); }
 }
 }
 </script>
