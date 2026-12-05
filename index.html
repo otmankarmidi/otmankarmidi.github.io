@@ -207,7 +207,7 @@ dialog::backdrop{background:#03020899;backdrop-filter:blur(14px) saturate(120%)}
 .cur2{width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:linear-gradient(135deg,#ffffff22,#ffffff05);-webkit-backdrop-filter:blur(6px) saturate(180%);backdrop-filter:blur(6px) saturate(180%);border:1px solid #ffffff40;box-shadow:inset 0 1px 0 #ffffff55,0 8px 24px #0006;transition:width .4s cubic-bezier(.2,.8,.2,1),height .4s cubic-bezier(.2,.8,.2,1),margin .4s cubic-bezier(.2,.8,.2,1)}
 .cur2 .cube{inset:11px;width:20px;height:20px;color:#fff}
 .cur2.big{width:76px;height:76px;margin:-38px 0 0 -38px}.cur2.big .cube{scale:1;inset:28px}
-.cur2.gl{width:58px;height:58px;margin:-29px 0 0 -29px;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}.cur2.gl .cube{display:none}.cur2.gl.big{width:88px;height:88px;margin:-44px 0 0 -44px}
+.cur2.gl{width:120px;height:120px;margin:-60px 0 0 -60px;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}.cur2.gl .cube{display:none}.cur2.gl.big{width:120px;height:120px;margin:-60px 0 0 -60px}html.nocur .cur{display:none}
 html.nocur,html.nocur *{cursor:none!important}html.nocur input,html.nocur textarea{cursor:text!important}
 .curgl{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 8px 16px #000b)}
 input,textarea{border-radius:16px}
@@ -428,7 +428,7 @@ let fx = mouse.x, fy = mouse.y;
 addEventListener('pointermove', e => { mouse.x=e.clientX; mouse.y=e.clientY; mouse.nx=e.clientX/innerWidth*2-1; mouse.ny=-(e.clientY/innerHeight*2-1); });
 if (fine) {
   document.addEventListener('pointerover', e => c2.classList.toggle('big', !!e.target.closest('a,button,.card')));
-  (function loop(){ fx+=(mouse.x-fx)*.18; fy+=(mouse.y-fy)*.18; c1.style.transform=`translate(${mouse.x}px,${mouse.y}px)`; c2.style.transform=`translate(${fx}px,${fy}px)`; requestAnimationFrame(loop); })();
+  (function loop(){ fx+=(mouse.x-fx)*.18; fy+=(mouse.y-fy)*.18; c1.style.transform=`translate(${mouse.x}px,${mouse.y}px)`; c2.style.transform=c2.classList.contains('gl')?`translate(${mouse.x}px,${mouse.y}px)`:`translate(${fx}px,${fy}px)`; requestAnimationFrame(loop); })();
   if (!RM) document.querySelectorAll('.mag').forEach(b => {
     b.addEventListener('pointermove', e => { const r=b.getBoundingClientRect(); b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.3}px,${(e.clientY-r.top-r.height/2)*.4}px)`; });
     b.addEventListener('pointerleave', () => b.style.transform='');
@@ -486,17 +486,24 @@ try {
   const blob = glass;
 
   /* the Moroccan star jewel (GLB): main hero object, follows the cursor; the glass blob stays as a fallback */
-  /* cursor: a small live copy of the star, on its own transparent canvas above the page */
-  let cR = null, cS = null, cCam = null, cPiv = null, cSpin = 0, ctx = 0, cty = 0;
-  const curStar = (src, env) => { try {
+  /* cursor: the emerald arrowhead (GLB), tip exactly on the pointer, on its own transparent canvas above the page */
+  let cR = null, cS = null, cCam = null, cA = null, cB = null, cRoll = 0, cBank = 0, cTilt = 0, cPress = 0, cBig = 0, cLast = 0, pmx = 0, pmy = 0;
+  const curArrow = (src, env) => { try {
     const cc = document.createElement('canvas'); cc.className = 'curgl';
-    cR = new THREE.WebGLRenderer({canvas:cc, alpha:true, antialias:true}); cR.setPixelRatio(Math.min(devicePixelRatio, 2)); cR.setSize(96, 96, false);
+    cR = new THREE.WebGLRenderer({canvas:cc, alpha:true, antialias:true}); cR.setPixelRatio(Math.min(devicePixelRatio, 2)); cR.setSize(120, 120, false);
     cR.outputEncoding = THREE.sRGBEncoding; cR.toneMapping = THREE.ACESFilmicToneMapping; cR.setClearColor(0, 0);
     cS = new THREE.Scene(); cS.environment = new THREE.PMREMGenerator(cR).fromScene(env, .04).texture;
-    const l = new THREE.DirectionalLight(0xfff1dc, 1.6); l.position.set(1, 2, 3); cS.add(l, new THREE.HemisphereLight(0xd8dcff, 0x1a0f22, .5));
-    cCam = new THREE.PerspectiveCamera(30, 1, .1, 20); cCam.position.z = 4.7;
-    const star = src.clone(); star.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); o.material.transparent = false; o.material.opacity = 1; } });
-    cPiv = new THREE.Group(); cPiv.add(star); cS.add(cPiv); c2.prepend(cc); c2.classList.add('gl'); document.documentElement.classList.add('nocur');
+    const l = new THREE.DirectionalLight(0xfff1dc, 1.8); l.position.set(-1, 2, 3); cS.add(l, new THREE.HemisphereLight(0xd8dcff, 0x1a0f22, .6));
+    cCam = new THREE.OrthographicCamera(-3, 3, 3, -3, .1, 20); cCam.position.z = 8;
+    const box = new THREE.Box3().setFromObject(src), z = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
+    const k = 2.7/Math.max(z.x, z.z); src.scale.setScalar(k);
+    src.position.set(-box.min.x*k, -c.y*k, -c.z*k);          // tip (min x) at the origin = the hotspot
+    src.traverse(o => { if (o.isMesh) o.material.envMapIntensity = 1.1; });
+    const lay = new THREE.Group(); lay.rotation.x = Math.PI/2; lay.add(src);   // top face toward the viewer
+    cA = new THREE.Group(); cA.add(lay);                       // roll around the arrow's own length
+    cB = new THREE.Group(); cB.add(cA); cS.add(cB);            // points up-left, banks with movement
+    c2.prepend(cc); c2.classList.add('gl'); document.documentElement.classList.add('nocur');
+    addEventListener('pointerdown', () => cPress = 1);
   } catch (e) { cR = null; } };
   let jewel = null, inner = null, nearS = 0, spin = 0, kickS = 0, lastT = 0; const jMats = [];
   const key = new THREE.DirectionalLight(0xfff1dc, 1.6), rim = new THREE.PointLight(0xff4f9e, 4, 10), rim2 = new THREE.PointLight(0x4f6bff, 3, 10);
@@ -513,9 +520,9 @@ try {
       const pivot = new THREE.Group(); pivot.add(inner);
       inner.traverse(o => { if (o.isMesh) { o.material.envMapIntensity = .85; o.material.transparent = true; jMats.push(o.material); } });
       jewel = new THREE.Group(); jewel.add(pivot); scene.add(jewel); glass.visible = false;
-      if (fine) curStar(inner, env);
     }, undefined, e => console.warn('star model', e));
     addEventListener('pointerdown', () => { if (nearS > .45) kickS = 9; });
+    if (fine) new THREE.GLTFLoader().load(EMBED ? 'models/cursor.glb' : 'models/cursor.json', g => curArrow(g.scene, env), undefined, e => console.warn('cursor model', e));
   }
 
   /* aurora: soft additive light pools in Majorelle, rose, saffron and sky */
@@ -561,13 +568,19 @@ try {
       jewel.rotation.x += ((ly*1.1 + Math.sin(t*.4)*.08) - jewel.rotation.x)*.07;
       jewel.rotation.y += ((lx*1.4 + Math.sin(t*.3)*.15) - jewel.rotation.y)*.07;
       jewel.children[0].rotation.z = -spin;
-      if (cR) { const big = c2.classList.contains('big'); cSpin += (big ? 2.4 : .7)*dt + kickS*dt*.5;
-        const cl = v => Math.max(-.55, Math.min(.55, v)); ctx += (cl((mouse.x - fx)*.012) - ctx)*.15; cty += (cl((mouse.y - fy)*.012) - cty)*.15;
-        cPiv.rotation.set(cty, ctx, -cSpin); cR.render(cS, cCam); }
       key.position.set(jewel.position.x + sm.x*4, jewel.position.y + sm.y*3 + 1.5, 4);
       rim.position.set(jewel.position.x - 2.2 - sm.x, jewel.position.y + 1, 1.5); rim2.position.set(jewel.position.x + 2.2, jewel.position.y - 1.2 - sm.y, 1.5);
       jMats.forEach(m => m.opacity = state.gop*state.intro);
     }
+    if (cR) { const cdt = Math.min(t - cLast, .05); cLast = t;
+      const vx = mouse.x - pmx, vy = mouse.y - pmy; pmx = mouse.x; pmy = mouse.y; const cl = v => Math.max(-.5, Math.min(.5, v));
+      cBig += ((c2.classList.contains('big') ? 1 : 0) - cBig)*.15; cPress *= .86;
+      cRoll += (1.1 + cBig*2.2)*cdt;
+      cBank += (cl(vx*.02) - cBank)*.15; cTilt += (cl(vy*.02) - cTilt)*.15;
+      cA.rotation.x = Math.sin(cRoll)*(.22 + cBig*.3);
+      cB.rotation.set(-cTilt, cBank, -Math.PI/4 - cBank*.4);
+      cB.scale.setScalar((1 + cBig*.25)*(1 - cPress*.22));
+      cR.render(cS, cCam); }
     if (rose) { rose.position.set(glass.position.x*.92, glass.position.y*.92, -1.2); rose.scale.setScalar(s); rose.rotation.set(-sm.y*.35, sm.x*.35, t*.06); rose.material.opacity = state.op*(jewel ? .14 : .8)*state.intro; }
     renderer.setRenderTarget(rt); renderer.clear(); renderer.render(bg, cam);
     renderer.setRenderTarget(null); renderer.clear(); renderer.render(bg, cam); renderer.render(scene, cam);
