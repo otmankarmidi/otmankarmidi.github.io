@@ -493,7 +493,7 @@ try {
     [[0xfff3e0,[0,4,0],[9,.2,9],2.2],[0x3a55ff,[-5,0,0],[.2,6,7],3],[0xff2e88,[5,.5,0],[.2,6,7],3],[0xe0a526,[0,-2,5],[7,3,.2],2.5],[0xffffff,[1,1,-5],[4,4,.2],1.2]]
       .forEach(([c,p,z,k]) => { const m = new THREE.Mesh(new THREE.BoxGeometry(...z), new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(k)})); m.position.set(...p); env.add(m); });
     scene.environment = pm.fromScene(env, .04).texture;
-    new THREE.GLTFLoader().load('models/star.glb', g => {
+    new THREE.GLTFLoader().load(EMBED ? 'models/star.glb' : 'models/star.json', g => {
       inner = g.scene; const box = new THREE.Box3().setFromObject(inner), c = box.getCenter(new THREE.Vector3()), z = box.getSize(new THREE.Vector3());
       const k = 2.2/Math.max(z.x, z.y); inner.scale.setScalar(k); inner.position.copy(c).multiplyScalar(-k);
       const pivot = new THREE.Group(); pivot.add(inner);
