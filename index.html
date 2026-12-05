@@ -9,14 +9,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Noto+Sans+Tifinagh&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:"Karawouin";src:url("fonts/karawouin.woff2") format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
-/* VOICE: confident, playful studio — a reel you can scroll through
+/* MOOD: midnight glass — dark ground, frosted panels, one refractive glass form
+   VOICE: confident, playful studio — a reel you can scroll through
    IDEA: the page is a lava-lamp showreel; one liquid form travels with you
    PICTURE: a WebGL blob, gradient-lit, that melts toward the cursor and recolours per chapter
    COLOUR and TYPE: ink-violet night ground, tangerine #ff7a1a / hot pink #ff2e88 / cyan #19d3ff; Syne 800 + Space Grotesk
    LAYOUT: full-bleed hero poster, marquee, filterable work grid, capabilities list, process, about, contact */
-:root{color-scheme:light dark;--bg:light-dark(#f4f1ec,#0b0a12);--ink:light-dark(#121018,#f3f0fa);--mute:light-dark(#2e2936,#dcd6e8);--line:light-dark(#12101822,#f3f0fa22);--card:light-dark(#ffffffcc,#16141fcc);
+:root{color-scheme:dark;--bg:#07060d;--ink:#f5f2fb;--mute:#c6bfd6;--line:#ffffff1c;--card:#ffffff0a;--glass:linear-gradient(135deg,#ffffff17,#ffffff05 60%);--gb:#ffffff24;--gsh:inset 0 1px 0 #ffffff2e,inset 0 -1px 0 #ffffff0a,0 24px 60px -20px #000c;
 --a:#ff7a1a;--b:#ff2e88;--c:#19d3ff;--maj:#2b46c9;--saf:#e0a526;--terra:#c8553d;--zel:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%232b46c9'/%3E%3Cg fill='%23f4ede1' stroke='%231b2a7a' stroke-width='1.2'%3E%3Cg id='s'%3E%3Crect x='14' y='14' width='20' height='20'/%3E%3Crect x='14' y='14' width='20' height='20' transform='rotate(45 24 24)'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%23e0a526' stroke='%231b2a7a' stroke-width='1.2'%3E%3Cpath d='M0 18 L6 24 L0 30Z M48 18 L42 24 L48 30Z M18 0 L24 6 L30 0Z M18 48 L24 42 L30 48Z'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='4' fill='%23e0a526'/%3E%3C/svg%3E");--zelf:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='transparent'/%3E%3Cg fill='%238884' stroke='%238886' stroke-width='1.2'%3E%3Cg id='s'%3E%3Crect x='14' y='14' width='20' height='20'/%3E%3Crect x='14' y='14' width='20' height='20' transform='rotate(45 24 24)'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%23c8553d55' stroke='%238886' stroke-width='1.2'%3E%3Cpath d='M0 18 L6 24 L0 30Z M48 18 L42 24 L48 30Z M18 0 L24 6 L30 0Z M18 48 L24 42 L30 48Z'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='4' fill='%23c8553d55'/%3E%3C/svg%3E");--star:0;--ros:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3.6 -3.6 7.2 7.2'%3E%3Cg stroke='%23f3ebe4' stroke-width='.09' stroke-linejoin='round'%3E%3Cpolygon points='-0.776,-2.898 0.000,-3.450 0.776,-2.898 0.000,-2.800' fill='%23b4552f'/%3E%3Cpolygon points='2.121,-2.121 2.988,-1.725 2.898,-0.776 2.425,-1.400' fill='%23b4552f'/%3E%3Cpolygon points='2.898,0.776 2.988,1.725 2.121,2.121 2.425,1.400' fill='%23b4552f'/%3E%3Cpolygon points='0.776,2.898 0.000,3.450 -0.776,2.898 0.000,2.800' fill='%23b4552f'/%3E%3Cpolygon points='-2.121,2.121 -2.988,1.725 -2.898,0.776 -2.425,1.400' fill='%23b4552f'/%3E%3Cpolygon points='-2.898,-0.776 -2.988,-1.725 -2.121,-2.121 -2.425,-1.400' fill='%23b4552f'/%3E%3Cpolygon points='0.000,-2.800 0.647,-2.415 1.400,-2.425 0.776,-2.898' fill='%23b27a5a'/%3E%3Cpolygon points='0.000,-2.000 0.647,-2.415 0.000,-2.800 -0.647,-2.415' fill='%23b98b2e'/%3E%3Cpolygon points='0.000,-2.000 0.189,-1.538 0.492,-1.835 0.606,-1.427 1.000,-1.732 0.647,-2.415' fill='%23b27a5a'/%3E%3Cpolygon points='0.000,-1.000 0.189,-1.538 0.000,-2.000 -0.189,-1.538' fill='%239c8d7c'/%3E%3Cpolygon points='0.000,-1.000 0.160,-0.599 0.500,-0.866 0.606,-1.427 0.492,-1.835 0.189,-1.538' fill='%23a9714f'/%3E%3Cpolygon points='1.400,-2.425 1.768,-1.768 2.425,-1.400 2.121,-2.121' fill='%23a9714f'/%3E%3Cpolygon points='1.000,-1.732 1.768,-1.768 1.400,-2.425 0.647,-2.415' fill='%23b98b2e'/%3E%3Cpolygon points='1.000,-1.732 0.933,-1.238 1.344,-1.344 1.238,-0.933 1.732,-1.000 1.768,-1.768' fill='%239c8d7c'/%3E%3Cpolygon points='0.500,-0.866 0.933,-1.238 1.000,-1.732 0.606,-1.427' fill='%239c8d7c'/%3E%3Cpolygon points='0.500,-0.866 0.438,-0.438 0.866,-0.500 1.238,-0.933 1.344,-1.344 0.933,-1.238' fill='%23b98b2e'/%3E%3Cpolygon points='2.425,-1.400 2.415,-0.647 2.800,0.000 2.898,-0.776' fill='%23b27a5a'/%3E%3Cpolygon points='1.732,-1.000 2.415,-0.647 2.425,-1.400 1.768,-1.768' fill='%23b98b2e'/%3E%3Cpolygon points='1.732,-1.000 1.427,-0.606 1.835,-0.492 1.538,-0.189 2.000,0.000 2.415,-0.647' fill='%23b27a5a'/%3E%3Cpolygon points='0.866,-0.500 1.427,-0.606 1.732,-1.000 1.238,-0.933' fill='%239c8d7c'/%3E%3Cpolygon points='0.866,-0.500 0.599,-0.160 1.000,0.000 1.538,-0.189 1.835,-0.492 1.427,-0.606' fill='%23a9714f'/%3E%3Cpolygon points='2.800,0.000 2.415,0.647 2.425,1.400 2.898,0.776' fill='%23a9714f'/%3E%3Cpolygon points='2.000,0.000 2.415,0.647 2.800,0.000 2.415,-0.647' fill='%23b98b2e'/%3E%3Cpolygon points='2.000,0.000 1.538,0.189 1.835,0.492 1.427,0.606 1.732,1.000 2.415,0.647' fill='%239c8d7c'/%3E%3Cpolygon points='1.000,0.000 1.538,0.189 2.000,0.000 1.538,-0.189' fill='%239c8d7c'/%3E%3Cpolygon points='1.000,0.000 0.599,0.160 0.866,0.500 1.427,0.606 1.835,0.492 1.538,0.189' fill='%23b98b2e'/%3E%3Cpolygon points='2.425,1.400 1.768,1.768 1.400,2.425 2.121,2.121' fill='%23b27a5a'/%3E%3Cpolygon points='1.732,1.000 1.768,1.768 2.425,1.400 2.415,0.647' fill='%23b98b2e'/%3E%3Cpolygon points='1.732,1.000 1.238,0.933 1.344,1.344 0.933,1.238 1.000,1.732 1.768,1.768' fill='%23b27a5a'/%3E%3Cpolygon points='0.866,0.500 1.238,0.933 1.732,1.000 1.427,0.606' fill='%239c8d7c'/%3E%3Cpolygon points='0.866,0.500 0.438,0.438 0.500,0.866 0.933,1.238 1.344,1.344 1.238,0.933' fill='%23a9714f'/%3E%3Cpolygon points='1.400,2.425 0.647,2.415 0.000,2.800 0.776,2.898' fill='%23a9714f'/%3E%3Cpolygon points='1.000,1.732 0.647,2.415 1.400,2.425 1.768,1.768' fill='%23b98b2e'/%3E%3Cpolygon points='1.000,1.732 0.606,1.427 0.492,1.835 0.189,1.538 0.000,2.000 0.647,2.415' fill='%239c8d7c'/%3E%3Cpolygon points='0.500,0.866 0.606,1.427 1.000,1.732 0.933,1.238' fill='%239c8d7c'/%3E%3Cpolygon points='0.500,0.866 0.160,0.599 0.000,1.000 0.189,1.538 0.492,1.835 0.606,1.427' fill='%23b98b2e'/%3E%3Cpolygon points='0.000,2.800 -0.647,2.415 -1.400,2.425 -0.776,2.898' fill='%23b27a5a'/%3E%3Cpolygon points='0.000,2.000 -0.647,2.415 0.000,2.800 0.647,2.415' fill='%23b98b2e'/%3E%3Cpolygon points='0.000,2.000 -0.189,1.538 -0.492,1.835 -0.606,1.427 -1.000,1.732 -0.647,2.415' fill='%23b27a5a'/%3E%3Cpolygon points='0.000,1.000 -0.189,1.538 0.000,2.000 0.189,1.538' fill='%239c8d7c'/%3E%3Cpolygon points='0.000,1.000 -0.160,0.599 -0.500,0.866 -0.606,1.427 -0.492,1.835 -0.189,1.538' fill='%23a9714f'/%3E%3Cpolygon points='-1.400,2.425 -1.768,1.768 -2.425,1.400 -2.121,2.121' fill='%23a9714f'/%3E%3Cpolygon points='-1.000,1.732 -1.768,1.768 -1.400,2.425 -0.647,2.415' fill='%23b98b2e'/%3E%3Cpolygon points='-1.000,1.732 -0.933,1.238 -1.344,1.344 -1.238,0.933 -1.732,1.000 -1.768,1.768' fill='%239c8d7c'/%3E%3Cpolygon points='-0.500,0.866 -0.933,1.238 -1.000,1.732 -0.606,1.427' fill='%239c8d7c'/%3E%3Cpolygon points='-0.500,0.866 -0.438,0.438 -0.866,0.500 -1.238,0.933 -1.344,1.344 -0.933,1.238' fill='%23b98b2e'/%3E%3Cpolygon points='-2.425,1.400 -2.415,0.647 -2.800,0.000 -2.898,0.776' fill='%23b27a5a'/%3E%3Cpolygon points='-1.732,1.000 -2.415,0.647 -2.425,1.400 -1.768,1.768' fill='%23b98b2e'/%3E%3Cpolygon points='-1.732,1.000 -1.427,0.606 -1.835,0.492 -1.538,0.189 -2.000,0.000 -2.415,0.647' fill='%23b27a5a'/%3E%3Cpolygon points='-0.866,0.500 -1.427,0.606 -1.732,1.000 -1.238,0.933' fill='%239c8d7c'/%3E%3Cpolygon points='-0.866,0.500 -0.599,0.160 -1.000,0.000 -1.538,0.189 -1.835,0.492 -1.427,0.606' fill='%23a9714f'/%3E%3Cpolygon points='-2.800,0.000 -2.415,-0.647 -2.425,-1.400 -2.898,-0.776' fill='%23a9714f'/%3E%3Cpolygon points='-2.000,0.000 -2.415,-0.647 -2.800,0.000 -2.415,0.647' fill='%23b98b2e'/%3E%3Cpolygon points='-2.000,0.000 -1.538,-0.189 -1.835,-0.492 -1.427,-0.606 -1.732,-1.000 -2.415,-0.647' fill='%239c8d7c'/%3E%3Cpolygon points='-1.000,0.000 -1.538,-0.189 -2.000,0.000 -1.538,0.189' fill='%239c8d7c'/%3E%3Cpolygon points='-1.000,0.000 -0.599,-0.160 -0.866,-0.500 -1.427,-0.606 -1.835,-0.492 -1.538,-0.189' fill='%23b98b2e'/%3E%3Cpolygon points='-2.425,-1.400 -1.768,-1.768 -1.400,-2.425 -2.121,-2.121' fill='%23b27a5a'/%3E%3Cpolygon points='-1.732,-1.000 -1.768,-1.768 -2.425,-1.400 -2.415,-0.647' fill='%23b98b2e'/%3E%3Cpolygon points='-1.732,-1.000 -1.238,-0.933 -1.344,-1.344 -0.933,-1.238 -1.000,-1.732 -1.768,-1.768' fill='%23b27a5a'/%3E%3Cpolygon points='-0.866,-0.500 -1.238,-0.933 -1.732,-1.000 -1.427,-0.606' fill='%239c8d7c'/%3E%3Cpolygon points='-0.866,-0.500 -0.438,-0.438 -0.500,-0.866 -0.933,-1.238 -1.344,-1.344 -1.238,-0.933' fill='%23a9714f'/%3E%3Cpolygon points='-1.400,-2.425 -0.647,-2.415 -0.000,-2.800 -0.776,-2.898' fill='%23a9714f'/%3E%3Cpolygon points='-1.000,-1.732 -0.647,-2.415 -1.400,-2.425 -1.768,-1.768' fill='%23b98b2e'/%3E%3Cpolygon points='-1.000,-1.732 -0.606,-1.427 -0.492,-1.835 -0.189,-1.538 -0.000,-2.000 -0.647,-2.415' fill='%239c8d7c'/%3E%3Cpolygon points='-0.500,-0.866 -0.606,-1.427 -1.000,-1.732 -0.933,-1.238' fill='%239c8d7c'/%3E%3Cpolygon points='-0.500,-0.866 -0.160,-0.599 -0.000,-1.000 -0.189,-1.538 -0.492,-1.835 -0.606,-1.427' fill='%23b98b2e'/%3E%3Cpolygon points='0.000,-1.000 0.160,-0.599 0.500,-0.866 0.438,-0.438 0.866,-0.500 0.599,-0.160 1.000,0.000 0.599,0.160 0.866,0.500 0.438,0.438 0.500,0.866 0.160,0.599 0.000,1.000 -0.160,0.599 -0.500,0.866 -0.438,0.438 -0.866,0.500 -0.599,0.160 -1.000,0.000 -0.599,-0.160 -0.866,-0.500 -0.438,-0.438 -0.500,-0.866 -0.160,-0.599' fill='%23b4552f'/%3E%3Cpolygon points='0.642,-2.395 0.660,-2.214 0.834,-2.158 0.667,-2.084 0.668,-1.902 0.546,-2.038 0.373,-1.981 0.465,-2.139 0.357,-2.286 0.535,-2.247' fill='%23b4552f'/%3E%3Cpolygon points='1.754,-1.754 1.678,-1.587 1.801,-1.452 1.620,-1.472 1.529,-1.313 1.492,-1.492 1.313,-1.529 1.472,-1.620 1.452,-1.801 1.587,-1.678' fill='%23b4552f'/%3E%3Cpolygon points='2.395,-0.642 2.247,-0.535 2.286,-0.357 2.139,-0.465 1.981,-0.373 2.038,-0.546 1.902,-0.668 2.084,-0.667 2.158,-0.834 2.214,-0.660' fill='%23b4552f'/%3E%3Cpolygon points='2.395,0.642 2.214,0.660 2.158,0.834 2.084,0.667 1.902,0.668 2.038,0.546 1.981,0.373 2.139,0.465 2.286,0.357 2.247,0.535' fill='%23b4552f'/%3E%3Cpolygon points='1.754,1.754 1.587,1.678 1.452,1.801 1.472,1.620 1.313,1.529 1.492,1.492 1.529,1.313 1.620,1.472 1.801,1.452 1.678,1.587' fill='%23b4552f'/%3E%3Cpolygon points='0.642,2.395 0.535,2.247 0.357,2.286 0.465,2.139 0.373,1.981 0.546,2.038 0.668,1.902 0.667,2.084 0.834,2.158 0.660,2.214' fill='%23b4552f'/%3E%3Cpolygon points='-0.642,2.395 -0.660,2.214 -0.834,2.158 -0.667,2.084 -0.668,1.902 -0.546,2.038 -0.373,1.981 -0.465,2.139 -0.357,2.286 -0.535,2.247' fill='%23b4552f'/%3E%3Cpolygon points='-1.754,1.754 -1.678,1.587 -1.801,1.452 -1.620,1.472 -1.529,1.313 -1.492,1.492 -1.313,1.529 -1.472,1.620 -1.452,1.801 -1.587,1.678' fill='%23b4552f'/%3E%3Cpolygon points='-2.395,0.642 -2.247,0.535 -2.286,0.357 -2.139,0.465 -1.981,0.373 -2.038,0.546 -1.902,0.668 -2.084,0.667 -2.158,0.834 -2.214,0.660' fill='%23b4552f'/%3E%3Cpolygon points='-2.395,-0.642 -2.214,-0.660 -2.158,-0.834 -2.084,-0.667 -1.902,-0.668 -2.038,-0.546 -1.981,-0.373 -2.139,-0.465 -2.286,-0.357 -2.247,-0.535' fill='%23b4552f'/%3E%3Cpolygon points='-1.754,-1.754 -1.587,-1.678 -1.452,-1.801 -1.472,-1.620 -1.313,-1.529 -1.492,-1.492 -1.529,-1.313 -1.620,-1.472 -1.801,-1.452 -1.678,-1.587' fill='%23b4552f'/%3E%3Cpolygon points='-0.642,-2.395 -0.535,-2.247 -0.357,-2.286 -0.465,-2.139 -0.373,-1.981 -0.546,-2.038 -0.668,-1.902 -0.667,-2.084 -0.834,-2.158 -0.660,-2.214' fill='%23b4552f'/%3E%3C/g%3E%3C/svg%3E");--grad:linear-gradient(120deg,var(--a),var(--b) 50%,var(--c));--gradT:linear-gradient(120deg,light-dark(#2438b0,#7f97ff),light-dark(#c0105f,#ff5ca8) 50%,light-dark(#b4401f,#ffa36b))}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.8 "Karawouin","Space Grotesk",system-ui,sans-serif;overflow-x:clip;font-synthesis:none;-webkit-text-stroke:.45px currentColor}
@@ -66,7 +66,7 @@ nav a:hover{background:var(--line)}
 .thumb .blob::after{content:"";position:absolute;inset:14% 18% auto auto;width:22%;aspect-ratio:1;border-radius:50%;background:#fffc;filter:blur(3px)}
 .card:hover .blob,.card:focus-visible .blob{scale:1.18}
 .thumb .tag{position:absolute;inset-inline-start:16px;top:16px;padding:6px 12px;border-radius:99px;background:#000a;color:#fff;font-size:15px;backdrop-filter:blur(8px)}
-.meta{display:flex;justify-content:space-between;gap:12px;padding:16px 4px 0}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:16px 4px 0}
 .meta h3{font-size:24px}
 .meta span{color:var(--mute);white-space:nowrap}
 .card[hidden]{display:none}
@@ -165,11 +165,55 @@ dialog{width:min(1120px,94vw)}
 @keyframes ping{70%{box-shadow:0 0 0 12px #2fe07a00}100%{box-shadow:0 0 0 0 #2fe07a00}}
 @media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.card,.card.wide,.card.narrow,.card.half{grid-column:span 12}.card.third{grid-column:span 6}.about{grid-template-columns:minmax(0,1fr)}.portrait{max-width:380px}}
 @media(max-width:600px){.hero{padding-top:46vh}.card.third{grid-column:span 12}header nav a:not(.cta){display:none}.steps{grid-template-columns:minmax(0,1fr)}.caps li{grid-template-columns:minmax(0,1fr);gap:8px}.facts{grid-template-columns:minmax(0,1fr)}.hero p{font-size:17px}}
+
+/* ---------- midnight glass layer ---------- */
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}.lenis.lenis-stopped{overflow:clip}
+body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.vig{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,transparent 55%,#000a)}
+.prog{position:fixed;inset:0 0 auto;height:2px;z-index:11;transform-origin:100% 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--saf),var(--b),#7f97ff)}
+header,.step,.chip,.tools span,input,textarea,.marquee,dialog,.gb,.btn.ghost,.facts,.glass{background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);border:1px solid var(--gb);box-shadow:var(--gsh)}
+header{border-width:0 0 1px;background:linear-gradient(180deg,#07060dcc,#07060d66)}
+.marquee{border-inline:0;padding:26px 0}
+.chip[aria-pressed=true]{background:linear-gradient(135deg,#fff,#d9d3ea);color:#0b0a12;border-color:#fff}
+.chip:hover{border-color:#ffffff55}
+.btn{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(135deg,#ffffff,#e4def3);color:#0b0a12;box-shadow:0 0 0 1px #fff3,0 10px 40px -8px #ff2e8866,inset 0 -2px 0 #0002}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,#ffffffcc 48%,transparent 66%);translate:-120% 0;transition:translate .9s cubic-bezier(.2,.8,.2,1)}
+.btn:hover::before{translate:120% 0}
+.btn.ghost{color:var(--ink);border:1px solid var(--gb)}
+.btn.ghost::before{background:linear-gradient(110deg,transparent 30%,#ffffff33 48%,transparent 66%)}
+nav a:hover{background:#ffffff14}
+nav a.cta{background:var(--glass);border:1px solid var(--gb);box-shadow:var(--gsh)}
+.step{position:relative;overflow:hidden;transition:transform .6s cubic-bezier(.2,.8,.2,1),border-color .4s}
+.step:hover{transform:translateY(-6px);border-color:#ffffff40}
+.step::after,.thumb .sheen{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),#ffffff26,transparent 45%)}
+.step:hover::after,.card:hover .sheen{opacity:1}
+.thumb{box-shadow:0 0 0 1px #ffffff1f,0 40px 80px -30px #000}
+.thumb .sheen{z-index:4;mix-blend-mode:screen}
+.thumb.cov img,.thumb .ytimg{inset:-7% 0 auto;height:114%}
+.thumb .tag{background:#07060d99;border:1px solid #ffffff2a}
+.caps li{transition:color .4s}
+.caps li::before{background:linear-gradient(110deg,#ffffff,#ffd9ec 45%,#cfe1ff)}
+dialog{background:linear-gradient(160deg,#16131fe6,#0b0a12f2);border:1px solid var(--gb)}
+dialog::backdrop{background:#03020899;backdrop-filter:blur(14px) saturate(120%)}
+.gal{background:#05040a}
+.facts{border-radius:18px;padding:18px 20px;border-width:1px}
+.portrait{box-shadow:0 0 0 1px #ffffff1f,0 50px 120px -30px #ff2e8855,0 30px 80px -20px #2b46c966}
+.portrait::before{box-shadow:inset 0 0 0 3px #f4ede1,inset 0 30px 60px #fff3}
+.zstrip{opacity:.9;filter:saturate(1.1) brightness(.85)}
+.hero h1{text-shadow:0 10px 60px #0009}
+.head h2,.about h2,.contact h2{text-shadow:0 10px 50px #0008}
+.w{display:inline-block;will-change:transform,filter}
+.cur{background:#fff;mix-blend-mode:difference}
+.cur2{width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:linear-gradient(135deg,#ffffff22,#ffffff05);-webkit-backdrop-filter:blur(6px) saturate(180%);backdrop-filter:blur(6px) saturate(180%);border:1px solid #ffffff40;box-shadow:inset 0 1px 0 #ffffff55,0 8px 24px #0006;transition:width .4s cubic-bezier(.2,.8,.2,1),height .4s cubic-bezier(.2,.8,.2,1),margin .4s cubic-bezier(.2,.8,.2,1)}
+.cur2 .cube{inset:11px;width:20px;height:20px;color:#fff}
+.cur2.big{width:76px;height:76px;margin:-38px 0 0 -38px}.cur2.big .cube{scale:1;inset:28px}
+input,textarea{border-radius:16px}
+input:focus,textarea:focus{outline:0;border-color:#ff6fb5;box-shadow:0 0 0 4px #ff2e8833,var(--gsh)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<canvas id="gl" aria-hidden="true"></canvas>
+<canvas id="gl" aria-hidden="true"></canvas><div class="vig" aria-hidden="true"></div><div class="prog" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ros" viewBox="-3.6 -3.6 7.2 7.2"><g stroke="#f3ebe4" stroke-width=".09" stroke-linejoin="round"><polygon points="-0.776,-2.898 0.000,-3.450 0.776,-2.898 0.000,-2.800" fill="#b4552f"/><polygon points="2.121,-2.121 2.988,-1.725 2.898,-0.776 2.425,-1.400" fill="#b4552f"/><polygon points="2.898,0.776 2.988,1.725 2.121,2.121 2.425,1.400" fill="#b4552f"/><polygon points="0.776,2.898 0.000,3.450 -0.776,2.898 0.000,2.800" fill="#b4552f"/><polygon points="-2.121,2.121 -2.988,1.725 -2.898,0.776 -2.425,1.400" fill="#b4552f"/><polygon points="-2.898,-0.776 -2.988,-1.725 -2.121,-2.121 -2.425,-1.400" fill="#b4552f"/><polygon points="0.000,-2.800 0.647,-2.415 1.400,-2.425 0.776,-2.898" fill="#b27a5a"/><polygon points="0.000,-2.000 0.647,-2.415 0.000,-2.800 -0.647,-2.415" fill="#b98b2e"/><polygon points="0.000,-2.000 0.189,-1.538 0.492,-1.835 0.606,-1.427 1.000,-1.732 0.647,-2.415" fill="#b27a5a"/><polygon points="0.000,-1.000 0.189,-1.538 0.000,-2.000 -0.189,-1.538" fill="#9c8d7c"/><polygon points="0.000,-1.000 0.160,-0.599 0.500,-0.866 0.606,-1.427 0.492,-1.835 0.189,-1.538" fill="#a9714f"/><polygon points="1.400,-2.425 1.768,-1.768 2.425,-1.400 2.121,-2.121" fill="#a9714f"/><polygon points="1.000,-1.732 1.768,-1.768 1.400,-2.425 0.647,-2.415" fill="#b98b2e"/><polygon points="1.000,-1.732 0.933,-1.238 1.344,-1.344 1.238,-0.933 1.732,-1.000 1.768,-1.768" fill="#9c8d7c"/><polygon points="0.500,-0.866 0.933,-1.238 1.000,-1.732 0.606,-1.427" fill="#9c8d7c"/><polygon points="0.500,-0.866 0.438,-0.438 0.866,-0.500 1.238,-0.933 1.344,-1.344 0.933,-1.238" fill="#b98b2e"/><polygon points="2.425,-1.400 2.415,-0.647 2.800,0.000 2.898,-0.776" fill="#b27a5a"/><polygon points="1.732,-1.000 2.415,-0.647 2.425,-1.400 1.768,-1.768" fill="#b98b2e"/><polygon points="1.732,-1.000 1.427,-0.606 1.835,-0.492 1.538,-0.189 2.000,0.000 2.415,-0.647" fill="#b27a5a"/><polygon points="0.866,-0.500 1.427,-0.606 1.732,-1.000 1.238,-0.933" fill="#9c8d7c"/><polygon points="0.866,-0.500 0.599,-0.160 1.000,0.000 1.538,-0.189 1.835,-0.492 1.427,-0.606" fill="#a9714f"/><polygon points="2.800,0.000 2.415,0.647 2.425,1.400 2.898,0.776" fill="#a9714f"/><polygon points="2.000,0.000 2.415,0.647 2.800,0.000 2.415,-0.647" fill="#b98b2e"/><polygon points="2.000,0.000 1.538,0.189 1.835,0.492 1.427,0.606 1.732,1.000 2.415,0.647" fill="#9c8d7c"/><polygon points="1.000,0.000 1.538,0.189 2.000,0.000 1.538,-0.189" fill="#9c8d7c"/><polygon points="1.000,0.000 0.599,0.160 0.866,0.500 1.427,0.606 1.835,0.492 1.538,0.189" fill="#b98b2e"/><polygon points="2.425,1.400 1.768,1.768 1.400,2.425 2.121,2.121" fill="#b27a5a"/><polygon points="1.732,1.000 1.768,1.768 2.425,1.400 2.415,0.647" fill="#b98b2e"/><polygon points="1.732,1.000 1.238,0.933 1.344,1.344 0.933,1.238 1.000,1.732 1.768,1.768" fill="#b27a5a"/><polygon points="0.866,0.500 1.238,0.933 1.732,1.000 1.427,0.606" fill="#9c8d7c"/><polygon points="0.866,0.500 0.438,0.438 0.500,0.866 0.933,1.238 1.344,1.344 1.238,0.933" fill="#a9714f"/><polygon points="1.400,2.425 0.647,2.415 0.000,2.800 0.776,2.898" fill="#a9714f"/><polygon points="1.000,1.732 0.647,2.415 1.400,2.425 1.768,1.768" fill="#b98b2e"/><polygon points="1.000,1.732 0.606,1.427 0.492,1.835 0.189,1.538 0.000,2.000 0.647,2.415" fill="#9c8d7c"/><polygon points="0.500,0.866 0.606,1.427 1.000,1.732 0.933,1.238" fill="#9c8d7c"/><polygon points="0.500,0.866 0.160,0.599 0.000,1.000 0.189,1.538 0.492,1.835 0.606,1.427" fill="#b98b2e"/><polygon points="0.000,2.800 -0.647,2.415 -1.400,2.425 -0.776,2.898" fill="#b27a5a"/><polygon points="0.000,2.000 -0.647,2.415 0.000,2.800 0.647,2.415" fill="#b98b2e"/><polygon points="0.000,2.000 -0.189,1.538 -0.492,1.835 -0.606,1.427 -1.000,1.732 -0.647,2.415" fill="#b27a5a"/><polygon points="0.000,1.000 -0.189,1.538 0.000,2.000 0.189,1.538" fill="#9c8d7c"/><polygon points="0.000,1.000 -0.160,0.599 -0.500,0.866 -0.606,1.427 -0.492,1.835 -0.189,1.538" fill="#a9714f"/><polygon points="-1.400,2.425 -1.768,1.768 -2.425,1.400 -2.121,2.121" fill="#a9714f"/><polygon points="-1.000,1.732 -1.768,1.768 -1.400,2.425 -0.647,2.415" fill="#b98b2e"/><polygon points="-1.000,1.732 -0.933,1.238 -1.344,1.344 -1.238,0.933 -1.732,1.000 -1.768,1.768" fill="#9c8d7c"/><polygon points="-0.500,0.866 -0.933,1.238 -1.000,1.732 -0.606,1.427" fill="#9c8d7c"/><polygon points="-0.500,0.866 -0.438,0.438 -0.866,0.500 -1.238,0.933 -1.344,1.344 -0.933,1.238" fill="#b98b2e"/><polygon points="-2.425,1.400 -2.415,0.647 -2.800,0.000 -2.898,0.776" fill="#b27a5a"/><polygon points="-1.732,1.000 -2.415,0.647 -2.425,1.400 -1.768,1.768" fill="#b98b2e"/><polygon points="-1.732,1.000 -1.427,0.606 -1.835,0.492 -1.538,0.189 -2.000,0.000 -2.415,0.647" fill="#b27a5a"/><polygon points="-0.866,0.500 -1.427,0.606 -1.732,1.000 -1.238,0.933" fill="#9c8d7c"/><polygon points="-0.866,0.500 -0.599,0.160 -1.000,0.000 -1.538,0.189 -1.835,0.492 -1.427,0.606" fill="#a9714f"/><polygon points="-2.800,0.000 -2.415,-0.647 -2.425,-1.400 -2.898,-0.776" fill="#a9714f"/><polygon points="-2.000,0.000 -2.415,-0.647 -2.800,0.000 -2.415,0.647" fill="#b98b2e"/><polygon points="-2.000,0.000 -1.538,-0.189 -1.835,-0.492 -1.427,-0.606 -1.732,-1.000 -2.415,-0.647" fill="#9c8d7c"/><polygon points="-1.000,0.000 -1.538,-0.189 -2.000,0.000 -1.538,0.189" fill="#9c8d7c"/><polygon points="-1.000,0.000 -0.599,-0.160 -0.866,-0.500 -1.427,-0.606 -1.835,-0.492 -1.538,-0.189" fill="#b98b2e"/><polygon points="-2.425,-1.400 -1.768,-1.768 -1.400,-2.425 -2.121,-2.121" fill="#b27a5a"/><polygon points="-1.732,-1.000 -1.768,-1.768 -2.425,-1.400 -2.415,-0.647" fill="#b98b2e"/><polygon points="-1.732,-1.000 -1.238,-0.933 -1.344,-1.344 -0.933,-1.238 -1.000,-1.732 -1.768,-1.768" fill="#b27a5a"/><polygon points="-0.866,-0.500 -1.238,-0.933 -1.732,-1.000 -1.427,-0.606" fill="#9c8d7c"/><polygon points="-0.866,-0.500 -0.438,-0.438 -0.500,-0.866 -0.933,-1.238 -1.344,-1.344 -1.238,-0.933" fill="#a9714f"/><polygon points="-1.400,-2.425 -0.647,-2.415 -0.000,-2.800 -0.776,-2.898" fill="#a9714f"/><polygon points="-1.000,-1.732 -0.647,-2.415 -1.400,-2.425 -1.768,-1.768" fill="#b98b2e"/><polygon points="-1.000,-1.732 -0.606,-1.427 -0.492,-1.835 -0.189,-1.538 -0.000,-2.000 -0.647,-2.415" fill="#9c8d7c"/><polygon points="-0.500,-0.866 -0.606,-1.427 -1.000,-1.732 -0.933,-1.238" fill="#9c8d7c"/><polygon points="-0.500,-0.866 -0.160,-0.599 -0.000,-1.000 -0.189,-1.538 -0.492,-1.835 -0.606,-1.427" fill="#b98b2e"/><polygon points="0.000,-1.000 0.160,-0.599 0.500,-0.866 0.438,-0.438 0.866,-0.500 0.599,-0.160 1.000,0.000 0.599,0.160 0.866,0.500 0.438,0.438 0.500,0.866 0.160,0.599 0.000,1.000 -0.160,0.599 -0.500,0.866 -0.438,0.438 -0.866,0.500 -0.599,0.160 -1.000,0.000 -0.599,-0.160 -0.866,-0.500 -0.438,-0.438 -0.500,-0.866 -0.160,-0.599" fill="#b4552f"/><polygon points="0.642,-2.395 0.660,-2.214 0.834,-2.158 0.667,-2.084 0.668,-1.902 0.546,-2.038 0.373,-1.981 0.465,-2.139 0.357,-2.286 0.535,-2.247" fill="#b4552f"/><polygon points="1.754,-1.754 1.678,-1.587 1.801,-1.452 1.620,-1.472 1.529,-1.313 1.492,-1.492 1.313,-1.529 1.472,-1.620 1.452,-1.801 1.587,-1.678" fill="#b4552f"/><polygon points="2.395,-0.642 2.247,-0.535 2.286,-0.357 2.139,-0.465 1.981,-0.373 2.038,-0.546 1.902,-0.668 2.084,-0.667 2.158,-0.834 2.214,-0.660" fill="#b4552f"/><polygon points="2.395,0.642 2.214,0.660 2.158,0.834 2.084,0.667 1.902,0.668 2.038,0.546 1.981,0.373 2.139,0.465 2.286,0.357 2.247,0.535" fill="#b4552f"/><polygon points="1.754,1.754 1.587,1.678 1.452,1.801 1.472,1.620 1.313,1.529 1.492,1.492 1.529,1.313 1.620,1.472 1.801,1.452 1.678,1.587" fill="#b4552f"/><polygon points="0.642,2.395 0.535,2.247 0.357,2.286 0.465,2.139 0.373,1.981 0.546,2.038 0.668,1.902 0.667,2.084 0.834,2.158 0.660,2.214" fill="#b4552f"/><polygon points="-0.642,2.395 -0.660,2.214 -0.834,2.158 -0.667,2.084 -0.668,1.902 -0.546,2.038 -0.373,1.981 -0.465,2.139 -0.357,2.286 -0.535,2.247" fill="#b4552f"/><polygon points="-1.754,1.754 -1.678,1.587 -1.801,1.452 -1.620,1.472 -1.529,1.313 -1.492,1.492 -1.313,1.529 -1.472,1.620 -1.452,1.801 -1.587,1.678" fill="#b4552f"/><polygon points="-2.395,0.642 -2.247,0.535 -2.286,0.357 -2.139,0.465 -1.981,0.373 -2.038,0.546 -1.902,0.668 -2.084,0.667 -2.158,0.834 -2.214,0.660" fill="#b4552f"/><polygon points="-2.395,-0.642 -2.214,-0.660 -2.158,-0.834 -2.084,-0.667 -1.902,-0.668 -2.038,-0.546 -1.981,-0.373 -2.139,-0.465 -2.286,-0.357 -2.247,-0.535" fill="#b4552f"/><polygon points="-1.754,-1.754 -1.587,-1.678 -1.452,-1.801 -1.472,-1.620 -1.313,-1.529 -1.492,-1.492 -1.529,-1.313 -1.620,-1.472 -1.801,-1.452 -1.678,-1.587" fill="#b4552f"/><polygon points="-0.642,-2.395 -0.535,-2.247 -0.357,-2.286 -0.465,-2.139 -0.373,-1.981 -0.546,-2.038 -0.668,-1.902 -0.667,-2.084 -0.834,-2.158 -0.660,-2.214" fill="#b4552f"/></g></symbol></svg>
 <div class="cur" aria-hidden="true"></div><div class="cur2" aria-hidden="true"><svg class="cube" viewBox="-12 -12 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><rect x="-7" y="-7" width="14" height="14"/><rect x="-7" y="-7" width="14" height="14" transform="rotate(45)"/></g><circle r="2.4" fill="#d0186f"/></svg></div>
 
@@ -263,7 +307,7 @@ dialog{width:min(1120px,94vw)}
   <nav aria-label="روابط التواصل"><a href="https://www.behance.net/otmankarmidi">بيهانس</a><a href="https://www.instagram.com/otmankarmidi">إنستغرام</a></nav>
 </footer>
 
-<dialog id="dlg" aria-labelledby="dt">
+<dialog data-lenis-prevent id="dlg" aria-labelledby="dt">
   <button class="x" type="button" aria-label="إغلاق" id="xb"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <div id="dc"></div>
 </dialog>
@@ -271,6 +315,7 @@ dialog{width:min(1120px,94vw)}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
 <script>
 {
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -397,108 +442,143 @@ if (fine) {
   grid.addEventListener('pointerout', e => { const card=e.target.closest('.card'); if (card && !card.contains(e.relatedTarget)) card.querySelector('.thumb').style.transform=''; });
 }
 
-/* WebGL liquid blob */
-const state = {hue:0, x:.9, y:.25, s:.88, amp:.24, op:1};
+/* WebGL: refractive glass morph over a Moroccan aurora */
+const state = {hue:0, x:.9, y:.25, s:.88, amp:.22, op:1, glow:1, gop:1, v:0, vt:0, intro:(window.gsap && !RM) ? 0 : 1};
 let gl3 = false;
 try {
   const canvas = document.getElementById('gl');
-  const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, 1, .1, 50);
+  const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:false, powerPreference:'high-performance'});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setClearColor(0x07060d, 1); renderer.autoClear = false;
+  const bg = new THREE.Scene(), scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, 1, .1, 50);
   cam.position.z = 6;
+  const rt = new THREE.WebGLRenderTarget(2, 2, {minFilter:THREE.LinearFilter, magFilter:THREE.LinearFilter});
+  const res = new THREE.Vector2(1, 1);
   const noise = `vec3 m289(vec3 x){return x-floor(x*(1./289.))*289.;}vec4 m289(vec4 x){return x-floor(x*(1./289.))*289.;}vec4 perm(vec4 x){return m289(((x*34.)+1.)*x);}vec4 tis(vec4 r){return 1.79284291400159-.85373472095314*r;}
   float sn(vec3 v){const vec2 C=vec2(1./6.,1./3.);const vec4 D=vec4(0.,.5,1.,2.);vec3 i=floor(v+dot(v,C.yyy));vec3 x0=v-i+dot(i,C.xxx);vec3 g=step(x0.yzx,x0.xyz);vec3 l=1.-g;vec3 i1=min(g.xyz,l.zxy);vec3 i2=max(g.xyz,l.zxy);vec3 x1=x0-i1+C.xxx;vec3 x2=x0-i2+C.yyy;vec3 x3=x0-D.yyy;i=m289(i);
   vec4 p=perm(perm(perm(i.z+vec4(0.,i1.z,i2.z,1.))+i.y+vec4(0.,i1.y,i2.y,1.))+i.x+vec4(0.,i1.x,i2.x,1.));float n_=.142857142857;vec3 ns=n_*D.wyz-D.xzx;vec4 j=p-49.*floor(p*ns.z*ns.z);vec4 x_=floor(j*ns.z);vec4 y_=floor(j-7.*x_);vec4 x=x_*ns.x+ns.yyyy;vec4 y=y_*ns.x+ns.yyyy;vec4 h=1.-abs(x)-abs(y);vec4 b0=vec4(x.xy,y.xy);vec4 b1=vec4(x.zw,y.zw);vec4 s0=floor(b0)*2.+1.;vec4 s1=floor(b1)*2.+1.;vec4 sh=-step(h,vec4(0.));
   vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy;vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;vec3 p0=vec3(a0.xy,h.x);vec3 p1=vec3(a0.zw,h.y);vec3 p2=vec3(a1.xy,h.z);vec3 p3=vec3(a1.zw,h.w);vec4 nm=tis(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));p0*=nm.x;p1*=nm.y;p2*=nm.z;p3*=nm.w;vec4 m=max(.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.);m=m*m;return 42.*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));}`;
-  const mat = new THREE.ShaderMaterial({
-    uniforms:{uT:{value:0},uAmp:{value:.32},uM:{value:new THREE.Vector2()},uHue:{value:0}},
-    vertexShader: noise+`uniform float uT,uAmp;uniform vec2 uM;varying vec3 vN,vP;varying float vD;
-    float disp(vec3 p){return sn(p*1.05+vec3(uT*.3,uT*.18,0.))*uAmp+sn(p*2.4-uT*.35)*uAmp*.12;}
+  const vert = noise+`uniform float uT,uAmp;uniform vec2 uM;varying vec3 vN,vP;varying float vD;
+    float disp(vec3 p){return sn(p*.82+vec3(uT*.26,uT*.16,0.))*uAmp+sn(p*1.9-uT*.3)*uAmp*.08;}
     void main(){vec3 p=position;vec3 n=normalize(normal);float d=disp(p);vec3 pu=normalize(cross(n,vec3(0.,1.,.01)));vec3 pv=cross(n,pu);
     float e=.02;vec3 a=(p+pu*e)+n*disp(p+pu*e);vec3 b=(p+pv*e)+n*disp(p+pv*e);vec3 q=p+n*d;
     q+=vec3(uM*.25,0.)*max(dot(n,normalize(vec3(uM,.6))),0.);
-    vN=normalize(normalMatrix*normalize(cross(a-q,b-q)));vD=d;vec4 mv=modelViewMatrix*vec4(q,1.);vP=mv.xyz;gl_Position=projectionMatrix*mv;}`,
-    fragmentShader:`uniform float uT,uHue;varying vec3 vN,vP;varying float vD;
-    vec3 hs(vec3 c,float h){const vec3 k=vec3(.57735);float ca=cos(h);return c*ca+cross(k,c)*sin(h)+k*dot(k,c)*(1.-ca);}
-    void main(){vec3 n=normalize(vN);vec3 v=normalize(-vP);float f=pow(1.-max(dot(n,v),0.),2.2);
-    vec3 A=vec3(1.,.48,.1),B=vec3(1.,.18,.53),C=vec3(.1,.83,1.);
-    float t=n.y*.5+.5+vD*.8;vec3 col=mix(A,B,smoothstep(.15,.55,t));col=mix(col,C,smoothstep(.5,.95,t+n.x*.25));
-    col=hs(col,uHue);vec3 L=normalize(vec3(.4,.8,.6));float s=pow(max(dot(reflect(-L,n),v),0.),40.);
-    col=col*(.55+.5*max(dot(n,L),0.))+f*vec3(1.,.9,1.)*.7+s*.9;gl_FragColor=vec4(col,1.);}`
-  });
-  const gem = () => { const N=16, R=[[.56,.46,0],[.82,.3,.5],[1,.06,0],[1,-.02,0],[.5,-.62,.5]], pos=[], A=k=>k*Math.PI*2/N;
-    const ring = ([r,y,o]) => Array.from({length:N},(_,k)=>[Math.cos(A(k+o))*r,y,Math.sin(A(k+o))*r]);
-    const rs = R.map(ring), tri=(a,b,c)=>pos.push(...a,...b,...c), top=[0,.46,0], bot=[0,-1.08,0];
-    for (let k=0;k<N;k++){ const k1=(k+1)%N; tri(top,rs[0][k1],rs[0][k]);
-      for (let i=0;i<rs.length-1;i++){ const a=rs[i],b=rs[i+1];
-        if (R[i+1][2]>R[i][2]) { tri(a[k],a[k1],b[k]); tri(b[k],a[k1],b[k1]); }
-        else if (R[i+1][2]<R[i][2]) { const km=(k+N-1)%N; tri(a[km],a[k],b[k]); tri(a[k],b[k1],b[k]); }
-        else { tri(a[k],a[k1],b[k]); tri(b[k],a[k1],b[k1]); } }
-      tri(rs[4][k],rs[4][k1],bot); }
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos,3)); g.computeVertexNormals();
-    g.attributes.normal.array.forEach((_,i,a)=>{}); return g; };
-  const gemMat = new THREE.ShaderMaterial({side:THREE.DoubleSide, uniforms:{uT:{value:0},uHue:{value:0}},
-    vertexShader:`varying vec3 vN,vV;void main(){vec4 w=modelViewMatrix*vec4(position,1.);vV=normalize(-w.xyz);vN=normalize(normalMatrix*normal);gl_Position=projectionMatrix*w;}`,
-    fragmentShader:`uniform float uT,uHue;varying vec3 vN,vV;
-    vec3 hs(vec3 c,float h){const vec3 k=vec3(.57735);float ca=cos(h);return c*ca+cross(k,c)*sin(h)+k*dot(k,c)*(1.-ca);}
-    vec3 env(vec3 d){d=normalize(d);vec3 c=vec3(.97,.96,1.)-.08*vec3(d.y*.5+.5);
-      c=mix(c,vec3(1.,.08,.62),pow(max(dot(d,normalize(vec3(.05,-.15,-1.))),0.),28.)*1.3);
-      c=mix(c,vec3(.08,.85,1.),pow(max(dot(d,normalize(vec3(-.55,-.25,-.8))),0.),18.));
-      c=mix(c,vec3(1.,.66,.45),pow(max(dot(d,normalize(vec3(.55,.3,-.8))),0.),18.));
-      c+=.16*(.5+.5*cos(6.2832*(d.y*2.2+d.x*1.3+vec3(0.,.33,.67)+uT*.03)))-.08;return c;}
-    void main(){vec3 n=normalize(vN);if(!gl_FrontFacing)n=-n;vec3 v=normalize(vV);
-      vec3 rr=refract(-v,n,1./2.0),rg=refract(-v,n,1./2.08),rb=refract(-v,n,1./2.16);
-      vec3 col=vec3(env(rr).r,env(rg).g,env(rb).b);float f=pow(1.-abs(dot(n,v)),3.);
-      col=mix(col,mix(env(reflect(-v,n)),vec3(1.),.4),.2+f*.6);vec3 L=normalize(vec3(.4,.9,.5));
-      col+=pow(max(dot(reflect(-L,n),v),0.),30.)*.9;col=hs(col,uHue*.08);gl_FragColor=vec4(col,1.);}`});
-  const gl2 = [gemMat], gemGeo = gem();
-  const blob = new THREE.Group(), core = new THREE.Mesh(gemGeo, gemMat);
-  scene.add(blob);
+    vN=normalize(normalMatrix*normalize(cross(a-q,b-q)));vD=d;vec4 mv=modelViewMatrix*vec4(q,1.);vP=mv.xyz;gl_Position=projectionMatrix*mv;}`;
+  const frag = `uniform sampler2D uTex;uniform vec2 uRes;uniform float uT,uHue,uOp,uIor;varying vec3 vN,vP;varying float vD;
+    void main(){vec3 n=normalize(vN);if(!gl_FrontFacing)n=-n;vec3 v=normalize(-vP);float ndv=clamp(dot(n,v),0.,1.);
+      float f=pow(1.-ndv,2.6);vec2 uv=gl_FragCoord.xy/uRes;
+      vec2 o=n.xy*(uIor*(.35+.9*(1.-ndv)));
+      vec3 col;
+      col.r=texture2D(uTex,uv-o*.92).r;col.g=texture2D(uTex,uv-o*1.06).g;col.b=texture2D(uTex,uv-o*1.22).b;
+      col=col*1.06+vec3(.03,.025,.055)*(1.-ndv*.5);
+      vec3 ir=.5+.5*cos(6.2832*(f*1.1+vD*1.6+uHue*.16+n.y*.25+vec3(0.,.33,.67)));
+      col+=ir*f*.7;
+      vec3 L1=normalize(vec3(.55,.75,.55)),L2=normalize(vec3(-.7,-.35,.45));
+      col+=pow(max(dot(reflect(-L1,n),v),0.),70.)*1.4;
+      col+=pow(max(dot(reflect(-L2,n),v),0.),22.)*vec3(.55,.75,1.)*.45;
+      col+=smoothstep(.55,1.,f)*.35;
+      gl_FragColor=vec4(col,uOp);}`;
+  const glassMat = (amp, ior) => new THREE.ShaderMaterial({transparent:true, vertexShader:vert, fragmentShader:frag,
+    uniforms:{uT:{value:0},uAmp:{value:amp},uM:{value:new THREE.Vector2()},uHue:{value:0},uTex:{value:rt.texture},uRes:{value:res},uOp:{value:1},uIor:{value:ior}}});
+  const mob = innerWidth < 700;
+  const glass = new THREE.Mesh(new THREE.IcosahedronGeometry(1, mob ? 28 : 48), glassMat(.22, .085));
+  scene.add(glass);
+  const minis = [[1.5,.95,.2,.6],[1.25,-1.2,.14,2.4],[-.45,-1.5,.1,4.1]].map(([x,y,r,ph]) => {
+    const m = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 16), glassMat(.2, .06)); m.userData={x,y,r,ph}; scene.add(m); return m; });
+  const blob = glass;
+
+  /* aurora: soft additive light pools in Majorelle, rose, saffron and sky */
+  const aMat = c => new THREE.ShaderMaterial({transparent:true, depthWrite:false, blending:THREE.AdditiveBlending,
+    uniforms:{uC:{value:new THREE.Color(c)},uO:{value:.5}},
+    vertexShader:`varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+    fragmentShader:`uniform vec3 uC;uniform float uO;varying vec2 vU;void main(){float d=length(vU-.5)*2.;float a=pow(max(1.-d,0.),2.4)*uO;gl_FragColor=vec4(uC*a,1.);}`});
+  const aur = [['#3a4dff',-1.9,1.1,8.5,.0],['#ff2e88',1.7,-.9,8,1.7],['#e0a526',.9,1.9,6.5,3.1],['#19b8ff',-1.2,-1.9,6,4.6]].map(([c,x,y,s,ph]) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(s,s), aMat(c)); m.position.z = -4; m.userData={x,y,ph}; bg.add(m); return m; });
+
   let rose = null;
   { const img = new Image(), sym = document.getElementById('ros');
     img.onload = () => { const c = document.createElement('canvas'); c.width = c.height = 1024; c.getContext('2d').drawImage(img,0,0,1024,1024);
       const tex = new THREE.CanvasTexture(c); tex.anisotropy = 4;
       rose = new THREE.Mesh(new THREE.PlaneGeometry(4.3,4.3), new THREE.MeshBasicMaterial({map:tex, transparent:true, depthWrite:false, opacity:1}));
-      rose.renderOrder = -1; scene.add(rose); };
+      bg.add(rose); };
     img.src = URL.createObjectURL(new Blob(['<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3.6 -3.6 7.2 7.2" width="1024" height="1024">'+sym.innerHTML+'</svg>'],{type:'image/svg+xml'})); }
-  const minis = [[-.9,1.3,.22,1.2],[1.1,-1.2,.16,2.1],[-1.2,-.9,.12,3.3]].map(([x,y,r,ph]) => {
-    const m = new THREE.Object3D(); m.userData={x,y,ph,r}; return m; }).slice(0,0);
-  const resize = () => { const w=innerWidth,h=innerHeight; renderer.setSize(w,h,false); cam.aspect=w/h; cam.updateProjectionMatrix(); state.mob = w<700; };
+
+  const resize = () => { const w=innerWidth,h=innerHeight; renderer.setSize(w,h,false); cam.aspect=w/h; cam.updateProjectionMatrix(); state.mob = w<700;
+    renderer.getDrawingBufferSize(res); rt.setSize(Math.max(2,res.x>>1), Math.max(2,res.y>>1)); };
   resize(); addEventListener('resize', resize);
   let vis = true; document.addEventListener('visibilitychange', () => vis = !document.hidden);
-  const clock = new THREE.Clock(); let sm = new THREE.Vector2();
+  const clock = new THREE.Clock(); const sm = new THREE.Vector2(), tmp = new THREE.Vector2();
   (function tick(){
     requestAnimationFrame(tick); if (!vis) return;
     const t = RM ? 4 : clock.getElapsedTime();
-    sm.lerp(new THREE.Vector2(mouse.nx, mouse.ny), .06);
-    mat.uniforms.uT.value = t; mat.uniforms.uM.value.copy(sm); mat.uniforms.uHue.value = state.hue;
-    mat.uniforms.uAmp.value = state.amp + Math.min(sm.length(),1)*.1;
-    gl2.forEach(g => { g.uniforms.uT.value = t; g.uniforms.uHue.value = state.hue; });
-        blob.position.set(-(state.mob ? state.x*.35 : state.x*1.25*cam.aspect), state.y + (state.mob ? 1.45 : 0), 0); blob.scale.setScalar(state.s*(state.mob?.42:1));
-    blob.position.x += sm.x*.35; blob.position.y += sm.y*.25;
-    if (rose) { rose.position.set(blob.position.x*.92, blob.position.y*.92, -1.2); rose.scale.setScalar(blob.scale.x); rose.rotation.set(-sm.y*.35, sm.x*.35, t*.08); rose.material.opacity = state.op; }
-    blob.rotation.y += ((t*.25 + sm.x*1.2) - blob.rotation.y)*.08; blob.rotation.x += ((.55 - sm.y*.7) - blob.rotation.x)*.08; blob.rotation.z = -.25;
-    minis.forEach(m => { const d=m.userData, s=blob.scale.x; m.position.set(blob.position.x+(d.x*1.5+Math.sin(t*.6+d.ph)*.2)*s, blob.position.y+(d.y*1.5+Math.cos(t*.5+d.ph)*.2)*s, .6); m.scale.setScalar(s*d.r*1.6); m.rotation.set(t*.5+d.ph, t*.4, sm.x); });
-    renderer.render(scene, cam);
+    state.vt *= .92; state.v = state.vt/60;
+    sm.lerp(tmp.set(mouse.nx, mouse.ny), .06);
+    const kick = Math.min(Math.abs(state.v)*.004, .18);
+    [glass, ...minis].forEach((m,i) => { const u = m.material.uniforms; u.uT.value = t + i*7; u.uOp.value = state.gop; u.uM.value.copy(sm); u.uHue.value = state.hue;
+      if (!i) u.uAmp.value = state.amp + Math.min(sm.length(),1)*.08 + kick; });
+    glass.position.set(-(state.mob ? state.x*.35 : state.x*1.25*cam.aspect), state.y + (state.mob ? 1.2 : 0), 0);
+    glass.scale.setScalar(state.s*(state.mob?.42:1)*(.2+.8*state.intro));
+    glass.position.x += sm.x*.35; glass.position.y += sm.y*.25 + Math.sin(t*.7)*.06;
+    glass.rotation.y += ((t*.22 + sm.x*1.2) - glass.rotation.y)*.08; glass.rotation.x += ((.4 - sm.y*.7) - glass.rotation.x)*.08;
+    const s = glass.scale.x;
+    minis.forEach((m,i) => { const d=m.userData; m.position.set(glass.position.x+(d.x+Math.sin(t*.45+d.ph)*.25)*s*1.15, glass.position.y+(d.y+Math.cos(t*.4+d.ph)*.22)*s*1.15, .5+Math.sin(t*.3+d.ph)*.4);
+      m.scale.setScalar(s*d.r*1.8*state.intro); m.rotation.set(t*.4+d.ph, t*.3, 0); });
+    aur.forEach(m => { const d=m.userData; m.position.x = glass.position.x*1.4 + d.x*1.6 + Math.sin(t*.13+d.ph)*.9; m.position.y = glass.position.y*1.4 + d.y*1.4 + Math.cos(t*.11+d.ph)*.7;
+      m.material.uniforms.uO.value = .42*state.glow*state.intro; });
+    if (rose) { rose.position.set(glass.position.x*.92, glass.position.y*.92, -1.2); rose.scale.setScalar(s); rose.rotation.set(-sm.y*.35, sm.x*.35, t*.06); rose.material.opacity = state.op*.8*state.intro; }
+    renderer.setRenderTarget(rt); renderer.clear(); renderer.render(bg, cam);
+    renderer.setRenderTarget(null); renderer.clear(); renderer.render(bg, cam); renderer.render(scene, cam);
   })();
   gl3 = true;
 } catch (err) {
+  console.warn(err);
   const fb = document.createElement('div'); fb.className='fallback'; document.body.prepend(fb);
 }
 
 /* scroll choreography */
+document.querySelectorAll('.thumb').forEach(t => t.insertAdjacentHTML('beforeend','<i class="sheen" aria-hidden="true"></i>'));
+if (fine) document.addEventListener('pointermove', e => { const el = e.target.closest && e.target.closest('.thumb,.step'); if (!el) return;
+  const r = el.getBoundingClientRect(); el.style.setProperty('--mx', (e.clientX-r.left)+'px'); el.style.setProperty('--my', (e.clientY-r.top)+'px'); });
+const split = el => { const out = []; [...el.childNodes].forEach(n => {
+  if (n.nodeType === 3) { const f = document.createDocumentFragment();
+    n.textContent.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) { f.append(w); return; }
+      const sp = document.createElement('span'); sp.className = 'w'; sp.textContent = w; f.append(sp); out.push(sp); });
+    n.replaceWith(f); }
+  else if (n.nodeType === 1) { n.classList.add('w'); out.push(n); } }); return out; };
 if (window.gsap && window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.create({onUpdate: self => { state.vt = self.getVelocity(); }});
   if (!RM) {
-    gsap.from('.hero h1 .ln span', {yPercent:110, duration:1.2, ease:'expo.out', stagger:.1, delay:.15});
-    gsap.from('.hero-row > *', {y:30, opacity:0, duration:1, ease:'expo.out', delay:.6, stagger:.1});
-    gsap.utils.toArray('.card,.caps li,.step,.about > *,.contact h2,.head').forEach(el =>
-      gsap.from(el, {y:60, opacity:0, duration:1, ease:'expo.out', scrollTrigger:{trigger:el, start:'top 88%'}}));
-    gsap.to('.track', {x:-200, ease:'none', scrollTrigger:{trigger:'.marquee', scrub:true}});
+    if (window.Lenis) {
+      const lenis = new Lenis({lerp:.085, smoothWheel:true, wheelMultiplier:1});
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(t => lenis.raf(t*1000)); gsap.ticker.lagSmoothing(0);
+      document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+        const el = document.querySelector(a.getAttribute('href')); if (!el) return; e.preventDefault(); lenis.scrollTo(el, {offset:-72, duration:1.6}); }));
+      new MutationObserver(() => dlg.open ? lenis.stop() : lenis.start()).observe(dlg, {attributes:true, attributeFilter:['open']});
+    }
+    gsap.timeline({delay:.1})
+      .from('#gl', {opacity:0, duration:1.8, ease:'power2.out'}, 0)
+      .to(state, {intro:1, duration:2.6, ease:'expo.out'}, .15)
+      .from('header', {yPercent:-100, opacity:0, duration:1.2, ease:'expo.out', clearProps:'transform'}, .25)
+      .from('.salam', {y:24, opacity:0, filter:'blur(10px)', duration:1.1, ease:'expo.out', clearProps:'filter'}, .35)
+      .from('.hero h1 .ln > span', {yPercent:110, filter:'blur(16px)', duration:1.5, ease:'expo.out', stagger:.13, clearProps:'filter'}, .4)
+      .from('.hero-row > *', {y:30, opacity:0, filter:'blur(10px)', duration:1.2, ease:'expo.out', stagger:.12, clearProps:'filter'}, .85);
+    gsap.utils.toArray('.head h2,.about h2,.contact h2').forEach(h => gsap.from(split(h), {yPercent:60, opacity:0, filter:'blur(14px)', duration:1.3, ease:'expo.out', stagger:.09, clearProps:'filter', scrollTrigger:{trigger:h, start:'top 86%'}}));
+    gsap.utils.toArray('.card').forEach(c => { const t = c.querySelector('.thumb'), m = c.querySelector('.meta');
+      gsap.timeline({scrollTrigger:{trigger:c, start:'top 92%'}})
+        .fromTo(t, {clipPath:'inset(14% 10% 14% 10% round 48px)', opacity:0}, {clipPath:'inset(0% 0% 0% 0% round 22px)', opacity:1, duration:1.5, ease:'expo.out', clearProps:'clipPath'})
+        .from(m, {y:24, opacity:0, duration:1.1, ease:'expo.out'}, .25); });
+    gsap.utils.toArray('.thumb.cov img,.thumb .ytimg').forEach(img => gsap.fromTo(img, {yPercent:-6}, {yPercent:6, ease:'none', scrollTrigger:{trigger:img.closest('.card'), start:'top bottom', end:'bottom top', scrub:true}}));
+    const pop = '.caps li,.step,.about > *,.tools span,#contact form,.mail';
+    gsap.set(pop, {y:50, opacity:0});
+    ScrollTrigger.batch(pop, {start:'top 90%', once:true, onEnter: b => gsap.fromTo(b, {filter:'blur(10px)'}, {y:0, opacity:1, filter:'blur(0px)', duration:1.2, ease:'expo.out', stagger:.08, clearProps:'filter'})});
+    const sk = gsap.quickTo('.track span', 'skewX', {duration:.6, ease:'power3'});
+    gsap.ticker.add(() => sk(gsap.utils.clamp(-12, 12, -state.v*.35)));
+    gsap.to('.prog', {scaleX:1, ease:'none', scrollTrigger:{trigger:document.body, start:'top top', end:'bottom bottom', scrub:.3}});
   }
   if (gl3) {
-    const scenes = [['#work',{x:-.95,y:.2,s:.9,hue:.9,amp:.32,op:.1}],['#services',{x:.95,y:-.4,s:.9,hue:2.1,amp:.25,op:.1}],['#about',{x:-.2,y:0,s:1.1,hue:3.6,amp:.3,op:.08}],['#contact',{x:0,y:-.15,s:1.3,hue:6.28,amp:.24,op:.06}]];
-    let prev = {x:.9,y:.25,s:.88,hue:0,amp:.24,op:1};
+    const scenes = [['#work',{x:-.95,y:.2,s:.82,hue:.9,amp:.28,op:.12,glow:.55,gop:.9}],['#services',{x:.95,y:-.3,s:.8,hue:2.1,amp:.24,op:.1,glow:.5,gop:.5}],['#about',{x:-1,y:.45,s:.85,hue:3.6,amp:.28,op:.1,glow:.45,gop:.9}],['#contact',{x:0,y:-.15,s:1.25,hue:6.28,amp:.22,op:.1,glow:.75,gop:.75}]];
+    let prev = {x:.9,y:.25,s:.88,hue:0,amp:.22,op:1,glow:1,gop:1};
     scenes.forEach(([sel,to]) => {
       gsap.fromTo(state, {...prev}, {...to, ease:'none', immediateRender:false, scrollTrigger:{trigger:sel, start:'top bottom', end:'top 30%', scrub:1.2}});
       prev = to;
