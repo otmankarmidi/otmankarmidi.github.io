@@ -153,8 +153,10 @@ header .btn{justify-self:end}
 .cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .col{position:relative;min-height:440px;padding:46px 26px 30px;border-radius:999px 999px 22px 22px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate;box-shadow:inset 0 0 0 1px var(--line);background:linear-gradient(180deg,#ffffff06,#ffffff0d);transition:color .6s}
 .col::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#f3d491,#d9a54a 60%,#a8742a);clip-path:inset(100% 0 0 0);transition:clip-path .8s cubic-bezier(.7,0,.2,1)}
-.col::after{content:"";position:absolute;top:34px;left:50%;translate:-50% 0;width:54px;height:54px;background:var(--goldT);clip-path:var(--star);transition:rotate 1.2s cubic-bezier(.2,.8,.2,1),background .6s}
-.col:hover{color:#1a1206}.col:hover::before{clip-path:inset(0 0 0 0)}.col:hover::after{rotate:180deg;background:#1a1206}
+.col .ico{position:absolute;top:30px;left:50%;width:min(58%,170px);height:auto;aspect-ratio:1;object-fit:contain;translate:-50% 0;filter:drop-shadow(0 18px 26px #000a) drop-shadow(0 0 22px #d9a54a33);transition:scale 1s cubic-bezier(.2,.8,.2,1),rotate 1s cubic-bezier(.2,.8,.2,1),filter .6s;animation:float 6s ease-in-out infinite}
+.col:nth-child(2) .ico{animation-delay:-1.5s}.col:nth-child(3) .ico{animation-delay:-3s}.col:nth-child(4) .ico{animation-delay:-4.5s}
+@keyframes float{50%{transform:translateY(-10px)}}
+.col:hover{color:#1a1206}.col:hover::before{clip-path:inset(0 0 0 0)}.col:hover .ico{scale:1.12;rotate:-6deg;filter:drop-shadow(0 22px 26px #3a2408aa) drop-shadow(0 0 0 transparent)}
 .col b{font:italic 500 30px "Cormorant Garamond",serif;color:var(--gold2);-webkit-text-stroke:0;transition:color .6s}
 .col:hover b{color:#1a1206}
 .col h3{font-size:30px;margin:6px 0 10px}
@@ -505,7 +507,7 @@ document.getElementById('cols').innerHTML = [
   ['ثلاثي الأبعاد','مجسمات وتصيير منتجات وحلقات متواصلة بإحساس مادي فاخر.'],
   ['مقدمات وفيديو','مقدمات وعناوين لليوتيوب والبودكاست والأناشيد وفعاليات الإطلاق.'],
   ['التصميم الجرافيكي','أدلة هوية وملصقات وتصاميم سوشيال جاهزة للتحريك لاحقًا.']
-].map(([h,p],k) => `<div class="col"><b>${['I','II','III','IV'][k]}</b><h3>${h}</h3><p>${p}</p></div>`).join('');
+].map(([h,p],k) => `<div class="col"><img class="ico" src="img/ico-${['motion','3d','video','design'][k]}.webp" alt="" width="400" height="400" loading="lazy"><b>${['I','II','III','IV'][k]}</b><h3>${h}</h3><p>${p}</p></div>`).join('');
 document.getElementById('steps').insertAdjacentHTML('beforeend', [
   ['الإصغاء','مكالمة قصيرة لنحدد الإحساس والجمهور والمكان الذي سيعيش فيه العمل.'],
   ['الرسم','لوحات إلهام وإطارات أسلوب ومسودات أولى لنتفق قبل التنفيذ.'],
