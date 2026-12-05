@@ -529,6 +529,8 @@ addEventListener('scroll', () => hdr.classList.toggle('solid', scrollY > 60), {p
 const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
 const mouse = {x:innerWidth/2, y:innerHeight/2, nx:0, ny:0};
 const c1 = document.querySelector('.cur'), c2 = document.querySelector('.cur2');
+/* a modal dialog sits in the browser's top layer, above everything in the page: carry the custom cursor into it while it is open */
+new MutationObserver(() => { const host = dlg.open ? dlg : document.body; if (c2.parentNode !== host) host.append(c1, c2); }).observe(dlg, {attributes:true, attributeFilter:['open']});
 let fx = mouse.x, fy = mouse.y;
 addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.nx = e.clientX/innerWidth*2-1; mouse.ny = -(e.clientY/innerHeight*2-1); });
 if (fine) {
